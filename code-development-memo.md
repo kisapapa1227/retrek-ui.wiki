@@ -1,8 +1,20 @@
-検索中に　timeout　が発生するために、
+pdf/pptx の作成のために、python のパッケージを追加
 
-1)timeout は、laravel のprocess管理で発生しており、 vendor/symfony/process/Process.php 
-#L1610
-     public function __construct(array $command, ?string $cwd = null, ?array $env = null, mixed $input = null, ?float $timeout = 2400) 
+pip install IPython, reportLab, svglib
+pip install python-pptx, Levenstein
+apt install imagemagick
+*************************************
+（考えなしに）
+中間ファイルは
+/var/www/html/public/images/***.txt
+レポートは
+/var/www/html/public/images/reports/***.pdf or pptx
+レポート用画像ファイル（使い捨て）は
+/var/www/html/public/images/tmp/???.sgv or png
+を作成
+************************************
+interface advanced mode & fromFile を実装するために
 
-The process has been signaled with signal "9". 
-<-- memory error : too much ???? 
+
+
+
