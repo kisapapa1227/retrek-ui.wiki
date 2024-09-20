@@ -1,10 +1,10 @@
-pdf/pptx の作成のために、python のパッケージを追加
+pdf/pptx の作成のために、python のパッケージを追加</br>
 
-pip install IPython, reportLab, svglib
-pip install python-pptx, Levenstein
-apt install imagemagick
+pip install IPython, reportLab, svglib</br>
+pip install python-pptx, Levenstein</br>
+apt install imagemagick</br>
 *************************************
-（考えなしに）
+（考えなしに）</br>
 中間ファイルは
 /var/www/html/public/images/***.txt
 レポートは
