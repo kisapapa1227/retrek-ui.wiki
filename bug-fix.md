@@ -2,5 +2,6 @@
 #L1610
      public function __construct(array $command, ?string $cwd = null, ?array $env = null, mixed $input = null, ?float $timeout = 2400) 
 
-The process has been signaled with signal "9". 
-<-- memory error : too much ????
+2) The process has been signaled with signal "9". 
+Expansion を大きくすると発生(500)。メモリー使い切りで、プロセス kill の可能性が高いが要観察。
+(09202024)
