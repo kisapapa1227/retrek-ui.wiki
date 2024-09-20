@@ -27,7 +27,7 @@ retrek-ui/ReTReKpy/RetrekController.php を編集<br>
 ccc=input('cui'),csv=input('fromCSV')で制御変数を受け取る。<br>
 $process = new Process(["python3", "/var/www/html/ReTReKpy/exe.py", $smiles, $route_num, $knowledge_weights, $save_tree, $expansion_num, $cum_prob_mod, $chem_axon, $cui, $csv, $selection_constant, $time_limit, $csrf_token, $substance]);<br>
 の呼び出し。$cui='True/False'を渡す。<br>
-fromCSV は実装途中
+fromCSV は実装途中。まとめファイルの自動作成など要設計。
 ************************************
 retrek-ui/ReTReKpy/exe.py を編集<br>
 Original vs Advance mode (Single/fromFile) の場合、パラメータ cui を False/True で切り替える<br>
