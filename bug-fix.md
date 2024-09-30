@@ -4,6 +4,7 @@
      public function __construct(array $command, ?string $cwd = null, ?array $env = null, mixed $input = null, ?float $timeout = 2400) <br>
 $timeout を 60 から適当な秒数に変更<br>
 
+<br>
 2) The process has been signaled with signal "9". <br>
 Expansion を大きくすると発生(500)。メモリー使い切りで、プロセス kill の可能性が高いが要観察。
 (09202024)
