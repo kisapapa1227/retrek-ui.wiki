@@ -1,5 +1,5 @@
 だいたい 09202024 までの作業<br>
-pdf/pptx の作成のために、python のパッケージを追加</br>
+出力結果を pdf/pptx 形式で作成するために、python のパッケージを追加</br>
 
 pip install IPython, reportLab, svglib<br>
 pip install python-pptx, Levenstein<br>
