@@ -18,9 +18,9 @@ interface advanced mode & fromFile を実装するために<br>
 resources/views/user.blade.php<br>
 を編集<br>
 advanced mode 用に<br>
-id=name="substance" : 物質名/保存名を作成。<br>
-radio button name="cui": exec.py での分岐用変数<br>
-id=name="fromCSV":fileRead:ファイルの読み込み<br>
+id=name="substance" : 物質名/保存名の入力フォームを追加。<br>
+radio button name="cui": exec.py で,mode による処理分岐用変数のラジオボタンを追加<br>
+id=name="fromCSV":fileRead:ファイルの読み込み用入力フォームを追加<br>
 radio button の値 id="Original/Single/FromFile"で input の可視・不可視の制御を行う<br>
 ************************************
 retrek-ui/ReTReKpy/RetrekController.php を編集<br> 
