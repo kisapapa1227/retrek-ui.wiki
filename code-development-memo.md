@@ -23,7 +23,7 @@ radio button name="cui": exec.py で,mode による処理分岐用変数のラ�
 id=name="fromCSV":fileRead:ファイルの読み込み用入力フォームを追加<br>
 radio button の値 id="Original/Single/FromFile"で input の可視・不可視の制御を行う<br>
 ************************************
-retrek-ui/ReTReKpy/RetrekController.php を編集<br> 
+retrek-ui/app/Http/Controllers/RetrekController.php を編集<br> 
 ccc=input('cui'),csv=input('fromCSV')で制御変数を受け取る。<br>
 $process = new Process(["python3", "/var/www/html/ReTReKpy/exe.py", $smiles, $route_num, $knowledge_weights, $save_tree, $expansion_num, $cum_prob_mod, $chem_axon, $cui, $csv, $selection_constant, $time_limit, $csrf_token, $substance]);<br>
 の呼び出し。$cui='True/False'を渡す。<br>
