@@ -1,8 +1,8 @@
 10042024 からの作業内容
 まずは、advanced mode での出力用　web の設計
 
-処理の流れを検討
-
+## 処理の流れを検討
+`
 1)retrek-ui/resouces/views/user.blade.php
     検索画面から POST
 2)retrek-ui/app/Http/Controllers/RetrekController.php
@@ -13,4 +13,4 @@
     return view('resulttmp')
 5)retrek-ui/resouces/views/resulttmp.blade.php
     onclick="window.location.href='/search'
-
+'
