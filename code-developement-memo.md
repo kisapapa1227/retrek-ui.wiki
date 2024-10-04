@@ -14,3 +14,10 @@
 5. retrek-ui/resouces/views/resulttmp.blade.php<br>
  　 onclick="window.location.href='/search'
 
+## 検索中に interactive に処理状態を表示する仕組み、難しい？<br>
+
+interactive には、どうすれば良いのやら。
+* 1)exe.py を非同期で回し、advanced の時は 'executing'に飛ぶ。
+* 2)js で 定期的に phpに中間ファイルを送らせる。
+* 3)終了したら、myResult に飛ばす。
+行けそうな気がする。
