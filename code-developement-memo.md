@@ -4,13 +4,13 @@
 ## 処理の流れを検討
 
 - retrek-ui/resouces/views/user.blade.php
- - 検索画面から POST
+   - 検索画面から POST
 -  retrek-ui/app/Http/Controllers/RetrekController.php
- - $process = new Process(["python3", "/var/www/html/ReTReKpy/exe.py", $smiles,....]);
+   - $process = new Process(["python3", "/var/www/html/ReTReKpy/exe.py", $smiles,....]);
 -  retrek-ui/ReTReKpy/exe.py
-　- 関数myMct_modules/myMcts_modules/myPrint_route_HTML を呼び出す
+　 - 関数myMct_modules/myMcts_modules/myPrint_route_HTML を呼び出す
 -  retrek-ui/app/Http/Controllers/RetrekController.php
-　- return view('resulttmp')
+　 - return view('resulttmp')
 - retrek-ui/resouces/views/resulttmp.blade.php
-　- onclick="window.location.href='/search'
+　 - onclick="window.location.href='/search'
 
