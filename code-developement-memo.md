@@ -23,3 +23,14 @@ interactive には、どうすれば良いのやら。
 
 行けそうな気がする。
 
+easy *********************************
+        $process->start();
+
+        $loop=0;
+        while ($process->isRunning()){
+        $third=new Process(['sleep','10']);
+        $third->run();
+        $loop=$loop+1;
+        }
+
+
