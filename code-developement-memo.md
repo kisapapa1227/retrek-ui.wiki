@@ -33,4 +33,14 @@ easy *********************************<br>
         $loop=$loop+1;
         }
 
+## Laravel に関して、途中経過の表示
+1. retrek-ui/app/Http/Controllers/RetrekController.phpに飛ぶ
+milestone A
+background で exe.py を回す。
+2. retrek-ui/resouces/views/progress.blade.phpへ飛ぶ
+return view('progress')
+3. pregress.blade.php のなかで、interval で php で exe.pyの実行結果の情報を貰う。
+4. 終了なら、RerekController.php に飛ぶ、、が、制御パラメータで、 milestone A に戻る。
+5. 通常の制御に戻る。
+
 
