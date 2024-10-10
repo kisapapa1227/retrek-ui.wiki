@@ -37,7 +37,7 @@ Advanced mode の場合は、myMcts_modeuls から関数を呼び出す。
 knowledgeWeights:の項目を、配列を準備して、デフォルト値$weight=array("5.0","0.5","2.0","2.0","2.0","1.0")を指定<br>
 ************************************
 myMcts_modules/myPrint_route_HTMLを作成（mcts_modules.py のコピー）<br>
-開発上の都合で、mcts_modules.py を踏襲して、exe.py より route の回数だけ呼びだされる形で処理を行うが、非効率的<br>
-時間があるときに、効率的なフローを検討しよう。
+開発上の都合で、mcts_modules.py を踏襲して、exe.py より route の回数だけ呼びだされる形で処理を行うが、非効率的。
+時間があるときにフローを検討しよう。
 
 
