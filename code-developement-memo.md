@@ -33,7 +33,7 @@ easy *********************************<br>
         $loop=$loop+1;
         }
 
-## Laravel に関して、途中経過の表示
+## Laravel に関して、途中経過の表示：王道断念
 1. retrek-ui/app/Http/Controllers/RetrekController.phpに飛ぶ<br>
 milestone<br>
 background で exe.py を回す。
@@ -42,3 +42,14 @@ return view('progress')
 3. progress.blade.php のなかで、interval で php で exe.pyの実行結果の情報を貰う。<br>
 4. 終了なら、RerekController.php の milestone に戻る。 
 5. 元の制御に戻る。
+
+## Laravel に関して、途中経過の表示
+非同期プロセスのプロセスハンドラーを、php から一度もどると、同じハンドラーを握ることができない（オブジェクトのファイル保存がわからん）。
+実行結果等はパイプ処理をせずに、stderr, stdout を実ファイルに落とそう。
+
+orignal の処理は変更なし。
+retrek-ui/app/Http/Controllers/RetrekController.php<br>
+から、cuiで判断して、非同期 myExe.py へ飛ぶ。その他の流れは 王道断念と同様。
+標準出力は hoge.stdout/stderr へ。
+catch で error.stop ファイルを作成。
+制御は、progress.blade.php で、javascript のinterval で状況判断。
