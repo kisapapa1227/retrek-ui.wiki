@@ -44,7 +44,7 @@ return view('progress')
 5. 元の制御に戻る。
 
 ## Laravel に関して、途中経過の表示
-非同期プロセスのプロセスハンドラーを、php (server)処理から JS (client)に飛ぶと、PHPに戻った時に、同じハンドラーを握る方法がわからない（オブジェクトのファイル保存がわからん）。実行結果等はパイプ処理をせずに、stderr, stdout を実ファイルに落とそう。
+非同期プロセスのプロセスハンドラーを、php (server)処理から JS (client)に飛ぶと、PHPに戻った時に、同じハンドルを握る手段が不明（オブジェクトのファイル保存、読み出しがわからん）。実行結果等はパイプ処理をせずに、stderr, stdout を実ファイルに落とそう。
 
 orignal の処理は変更なし。
 retrek-ui/app/Http/Controllers/RetrekController.php<br>
