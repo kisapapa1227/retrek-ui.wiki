@@ -54,4 +54,4 @@ catch で error.stop ファイルを作成。
 制御は、progress.blade.php で、javascript のinterval で状況判
 ## 具体的な作業記録(10152024)
 1.ReTReK/exe.py をオリジナルに戻す。
-2/進行中に、Advanced/fromFile ようは、ReTReK/myexe.py に変更
+2.進行中に、Advanced/fromFile ようは、ReTReK/myexe.py に変更
