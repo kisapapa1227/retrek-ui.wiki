@@ -48,10 +48,11 @@ return view('progress')
 
 orignal の処理は変更なし。
 retrek-ui/app/Http/Controllers/RetrekController.php<br>
-から、cuiで判断して、非同期 myExe.py へ飛ぶ。その他の流れは 王道断念と同様。
+から、cuiで判断して、非同期で myExe.py へ飛ぶ。その他の流れは 王道断念と同様。
 標準出力は hoge.stdout/stderr へ。
 catch で error.stop ファイルを作成。
-制御は、progress.blade.php で、javascript のinterval で状況判
+制御は、proc.blade.php で、javascript のinterval で状況判断。
 ## 具体的な作業記録(10152024)
 1. ReTReK/exe.py をオリジナルに戻す。
 2. 進行中に、Advanced/fromFile ようは、ReTReK/myexe.py に変更
+3. proc.blade.php のテスト
