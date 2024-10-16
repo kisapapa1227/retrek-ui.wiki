@@ -56,3 +56,4 @@ catch で error.stop ファイルを作成。
 1. ReTReK/exe.py をオリジナルに戻す。
 2. 進行中に、Advanced/fromFile ようは、ReTReK/myexe.py に変更
 3. proc.blade.php のテスト
+4. Process.start() での非同期処理がうまく行かない。exec(command &)で実行も安定しない。exe.py を同期、非同期で使い分けよう。
