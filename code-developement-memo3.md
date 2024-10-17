@@ -7,7 +7,7 @@ proc.blade.php で、reload すると、何故か、Process が多重実行さ�
 
 手順：</br>
 ### reloadの代わりに（in proc.blade.php)、<br>
-$(function(){</br>
+$(function(){<br>
     $.ajax({</br>
       headers: {'X-CSRF-TOKEN' : $('meta[name="csrf-token"]').attr('content')</br>
       },</br>
