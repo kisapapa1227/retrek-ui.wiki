@@ -6,22 +6,23 @@ exe.pyを同期、非同期で作業するように検討。
 proc.blade.php で、reload すると、何故か、Process が多重実行されてしまうので、reload せずに済むように、ajax を埋め込む。
 
 手順：</br>
-### reloadの代わりに（in proc.blade.php)、<br>
+### reloadの代わりに(in proc.blade.php)、<br>
 $(function(){<br>
-    $.ajax({</br>
-      headers: {'X-CSRF-TOKEN' : $('meta[name="csrf-token"]').attr('content')</br>
-      },</br>
-      url: '/askProc', // routes/web.php でとび先を設定</br>
-      method: 'POST',</br>
-      data: {</br>
-        'id': substance</br>
-      },</br>
-    }).done(function (data){</br>
-      count=data.currentRoute;</br>
-    }).fail(function () {</br>
-      console.log('fail');</br>
-    });</br>
-});</br>
+    $.ajax({<br>
+      headers: {'X-CSRF-TOKEN' : $('meta[name="csrf-token"]').attr('content')<br>
+      },<br>
+      url: '/askProc', // routes/web.php でとび先を設定<br>
+      method: 'POST',<br>
+      data: {<br>
+        'id': "{{$substance}}",<br>
+      },<br>
+    }).done(function (data){<br>
+      count=data.currentRoute;<br>
+    }).fail(function () {<br>
+      console.log('fail');<br>
+    });<br>
+//window.location.reload();
+});<br>
 
 ### (in routes/web.php)</br>
 Route::post('/askProc', [RetrekController::class, 'askProc'])->name('askProc');</br>
