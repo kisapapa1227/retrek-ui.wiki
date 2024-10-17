@@ -7,17 +7,19 @@ proc.blade.php で、reload すると、何故か、Process が多重実行さ�
 
 手順：
 reloadの代わりに（in proc.blade.php)、<br>
-`$.ajax({`
-      `headers: {'X-CSRF-TOKEN' : $('meta[name="csrf-token"]').attr('content')`
-      `},`
-      `url: '/askProc', // routes/web.php でとび先を設定`
-      `method: 'POST',`
-      `data: {`
-        `'id': substance`
-      `},`
-    `}).done(function (data){`
-      `count=data.currentRoute;`
-    `}).fail(function () {`
-      `console.log('fail'); `
-    `});`
+* ``$.ajax({``
+*       ``headers: {'X-CSRF-TOKEN' : $('meta[name="csrf-token"]').attr('content')``
+*       ``},``
+*       ``url: '/askProc', // routes/web.php でとび先を設定``
+*       ``method: 'POST',``
+*       ``data: {``
+*         ``'id': substance``
+*       ``},``
+*     ``}).done(function (data){``
+*       ``count=data.currentRoute;``
+*     ``}).fail(function () {``
+*       ``console.log('fail'); ``
+*     ``});``
+***
+
 
