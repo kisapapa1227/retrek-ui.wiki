@@ -27,8 +27,12 @@ $(function(){<br>
 ### (in routes/web.php)</br>
 Route::post('/askProc', [RetrekController::class, 'askProc'])->name('askProc');</br>
 
-### (in RetrekController に public function askProc()...</br>
+### (in RetrekController)<br>
+public function askProc()...どこまで処理が終わったかを戻すを作る。多分、あとで拡張</br>
 を作る。
+
+## 非同期では、python が動かない件
+解決をしたいが、非同期の場合は、スクリプトを吐き出して、shで対応。
 
 
 
