@@ -20,7 +20,16 @@ reloadの代わりに（in proc.blade.php)、<br>
     }).fail(function () {
       console.log('fail');
     });
-***
+
+(in routes/web.php)</br>
+Route::post('/askProc', [RetrekController::class, 'askProc'])->name('askProc');</br>
+
+(in RetrekController に public function askProc()...</br>
+を作る。
+
+
+
+
 
 
 
