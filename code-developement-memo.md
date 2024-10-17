@@ -44,7 +44,7 @@ return view('progress')
 5. 元の制御に戻る。
 
 ## Laravel に関して、途中経過の表示
-非同期プロセスのプロセスハンドラーを、php (server)処理から JS (client)に飛ぶと、PHPに戻った時に、同じハンドルを握る手段が不明（オブジェクトのファイル保存、読み出しがわからん）。実行結果等はパイプ処理をせずに、stderr, stdout を実ファイルに落とそう。
+非同期プロセスのプロセスハンドラーを、php (server)処理から JS (client)に飛ぶと、PHPに戻った時に、同じハンドルを握る手段が不明（原理的にはオブジェクトをファイル保存、読み出すれば可能のはずだが）。実行結果等はパイプ処理をせずに、stderr, stdout を実ファイルに落とそう。
 
 orignal の処理は変更なし。
 retrek-ui/app/Http/Controllers/RetrekController.php<br>
@@ -57,3 +57,5 @@ catch で error.stop ファイルを作成。
 2. 進行中に、Advanced/fromFile ようは、ReTReK/myexe.py に変更
 3. proc.blade.php のテスト
 4. Process.start() での非同期処理がうまく行かない。exec(command &)で実行も安定しない。exe.py を同期、非同期で使い分けよう。
+
+exe.py/myExe.py に分けると、原因不明だが旨くいかない。exe.py を同期、非同期で処理するように手順を変更する。
