@@ -39,7 +39,8 @@ public function askProc()...どこまで処理が終わったかを戻すを作�
 
 ## お約束で、パイプのバッファーオーバーフロー問題
 スクリプト async.sh で、exe.py が思った以上にエラー出力を出すので、落ちる。<br>
-実行時に、1>/dev/null, 2>/dev/null を加える。
+実行時に、1>/dev/null, 2>/dev/null を加える。<br>
+async.sh で、多重起動を禁止するループを入れる。
 
 
 
