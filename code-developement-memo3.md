@@ -34,13 +34,15 @@ public function askProc()...どこまで処理が終わったかを戻すを作�
 ## 非同期では、python が動かない件
 解決したいが、原因究明は保留。システムコマンド、スクリプトは実行できるので、非同期の場合は、コマンドをスクリプトファイルに吐き出して、shでスクリプトファイルを起動。
 
-## 中間ファイルに関して
-反応式のみでなく、{node.visits},{node.total_scores},{node.depth}{node_label}を保存<br>
-
 ## お約束で、パイプのバッファーオーバーフロー問題
 スクリプト async.sh で、exe.py が思った以上にエラー出力を出すので、落ちる。<br>
 実行時に、1>/dev/null, 2>/dev/null を加える。<br>
 async.sh で、多重起動を禁止するループを入れる。
+
+## 付随情報、及び、データベースの検討
+
+## 中間ファイルに関して
+反応式のみでなく、{node.visits},{node.total_scores},{node.depth}{node_label}を保存<br>
 
 
 
