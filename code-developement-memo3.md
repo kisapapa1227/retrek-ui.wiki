@@ -2,8 +2,8 @@
 
 ## advanced mode 用の非同期処理に関して
 
-exe.pyを同期、非同期で呼び出す。データの受け渡しは memo2 の通り。
-proc.blade.php で、PHP呼び出しのために reload すると、何故か、exe.py が多重実行されるので、ajax を埋め込む。
+exe.pyをoriginal mode では同期、advanced mode では非同期で呼び出す。データの受け渡しは memo2 の通り。
+proc.blade.php で、非同期での進捗状況を把握するため、reload で 埋め込みの PHP を起動させると、何故か、exe.py が多重実行されるので、ajax を埋め込む。
 
 手順：</br>
 ### reloadの代わりに(in proc.blade.php)、<br>
