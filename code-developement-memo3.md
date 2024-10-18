@@ -37,6 +37,10 @@ public function askProc()...どこまで処理が終わったかを戻すを作�
 ## 中間ファイルに関して
 反応式のみでなく、{node.visits},{node.total_scores},{node.depth}{node_label}を保存<br>
 
+## お約束で、パイプのバッファーオバーブロー問題
+スクリプト async.sh で、exe.py が思った以上にエラー出力を出すので、落ちる。<br>
+実行時に、1>/dev/null, 2>/dev/null を加える。
+
 
 
 
