@@ -3,7 +3,7 @@
 ## advanced mode 用の非同期処理に関して
 
 exe.pyをoriginal mode では同期、advanced mode では非同期で呼び出す。データの受け渡しは memo2 の通り。
-proc.blade.php で、非同期での進捗状況を把握するため、reload で 埋め込みの PHP を起動させると、何故か、exe.py が多重実行されるので、ajax を埋め込む。
+**proc.blade.php** で、非同期での進捗状況を把握するため、reload で 埋め込みの PHP を起動させると、何故か、exe.py が多重実行されるので、ajax を埋め込む。
 
 手順：</br>
 ### reloadの代わりに(in proc.blade.php)、<br>
@@ -33,12 +33,16 @@ public function askProc()...どこまで処理が終わったかを戻すを作�
 
 ## 非同期では、python が動かない件
 解決したいが、原因究明は保留。システムコマンド、スクリプトは実行できるので、非同期の場合は、コマンドをスクリプトファイルに吐き出して、shでスクリプトファイルを起動。
-<-- 以前、不明だが、投げ込んでしまえば、大丈夫そう。i.e.)process.start();sleep(20);return view(proc, [op1, op2,,,]);
+<-- ただし、(状況から判断して)プロセスが起動する前に return すると落ちる。依然として、原因は不明だが、投げ込んだ後、適当な時間 sleep で待機すれば、大丈夫そう。i.e.)process.start();sleep(20);return view(proc, [op1, op2,,,]);
+<-- ps aux | grep sail | grep python | grep exe.py と同等のコードで実行確認で戻るように変更 (数秒で行ける）
 
 ## お約束で、パイプのバッファーオーバーフロー問題
-スクリプト async.sh で、exe.py が思った以上にエラー出力を出すので、落ちる。<br>
+スクリプト async.sh で、exe.py が思った以上にエラー出力を出すので落ちる。<br>
 実行時に、1>/dev/null, 2>/dev/null を加える。<br>
 async.sh で、多重起動を禁止するループを入れる。
+
+## キャンセル処理
+キャンセルボタンにより、
 
 ## 付随情報、及び、データベースの検討
 
