@@ -32,7 +32,7 @@ public function askProc()...どこまで処理が終わったかを戻すを作�
 を作る。
 
 ## 非同期では、python が動かない件
-解決、原因究明は保留。システムコマンド、スクリプトは実行できるので、非同期の場合は、コマンドをスクリプトファイルに吐き出して、shでスクリプトファイルを起動。
+原因究明、解決は保留。システムコマンド、スクリプトは実行できるので、非同期の場合は、コマンドをスクリプトファイルに吐き出して、shでスクリプトファイルを起動。
 <-- ただし、(状況から判断して)プロセスが起動する前に return すると落ちる。原因は不明だが、適当な時間 sleep で待機後、return で解決。i.e.)process.start();sleep(20);return view(proc, [op1, op2,,,]);</br>
 <-- ps aux | grep sail | grep python | grep exe.py と同等のコードで実行確認で戻るように変更 (数秒で行ける）
 
@@ -48,12 +48,4 @@ async.sh で、多重起動を禁止するループを入れる。
 1. return view('user', ['favoriteRoutes' => $favoriteRoutes]); # RetrekController.php
 
 で　user.blade.php に戻る。
-
-## 付随情報、及び、データベースの検討
-
-## 中間ファイルに関して
-反応式のみでなく、{node.visits},{node.total_scores},{node.depth}{node_label}を保存<br>
-
-
-
 
