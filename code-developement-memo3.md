@@ -43,9 +43,9 @@ async.sh で、多重起動を禁止するループを入れる。
 
 ## キャンセル処理
 検索中に「戻るボタン」で、</br>
-1..     Route::get('/kRet', [RetrekController::class, 'kRet'])->name('kRet'); # web.php
-2..      exe.py の pid を ps aux で調べて、 kill pid; # RetrekController.php
-3..          return view('user', ['favoriteRoutes' => $favoriteRoutes]); # RetrekController.php＜/br>
+1.     Route::get('/kRet', [RetrekController::class, 'kRet'])->name('kRet'); # web.php
+2.      exe.py の pid を ps aux で調べて、 kill pid; # RetrekController.php
+3.          return view('user', ['favoriteRoutes' => $favoriteRoutes]); # RetrekController.php＜/br>
 で　user.blade.php に戻る。
 
 ## 付随情報、及び、データベースの検討
