@@ -11,8 +11,16 @@ csvで、hoge.txt_infoに書き出しておく。
 
 ## RouteAnalyzer の覚書 (多段反応の経路記述）
 rainbow/retrek-ui/public/images/report/JNC_LED.pdf
-connect が整理済みで、
+connect が整理済みで、</br>
+Route:1..[['COc1ccccc1C1CCCCC1C1CCCC1', [3], [], 1, 0.0, 0, 1, [0]], ['Oc1ccccc1C1CCCCC1C1CCCC1', [4], [0], 2, 4.5, 0, 0, [0, 2]], ['O=S(=O)(Oc1ccccc1C1CCCCC1C1CCCC1)C(F)(F)F', [4], [1], 3, 10.0, 0, 0, [1, 2]], ['Fc1cc(-c2ccccc2C2CCCCC2C2CCCC2)cc(F)c1F', [4], [2], -1, 17.5, 0, 0, [0, 1]]]
+とsmiles のデータとして、
+fn=getName(a,b,dr=dr)
 
+smiles=getSmiles(route,all)</br>
+for n, proc in enumerate(smiles):</br>
+   for m,comp in enumerate(proc):</br>
+smile2sgv((n+1)+"x"+(m+1))
+i.e) smiles があれば良いが、
 
 ## 付随情報、及び、データベースの検討
 smiles に関しては、routeAnalyer で処理した、smiles 情報を書き出す。
