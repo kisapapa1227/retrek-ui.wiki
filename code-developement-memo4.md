@@ -17,7 +17,7 @@ Route:1..[['COc1ccccc1C1CCCCC1C1CCCC1', [3], [], 1, 0.0, 0, 1, [0]], ['Oc1ccccc1
 fn=getName(a,b,dr=dr)
 
 smiles=getSmiles(route,all)</br>
-for n, proc in enumerate(smiles):</br>
+for n, proc in enumerate(smiles):<br>
    for m,comp in enumerate(proc):</br>
 smile2sgv((n+1)+"x"+(m+1))
 i.e) smiles があれば良いが、
