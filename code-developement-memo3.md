@@ -49,3 +49,6 @@ async.sh に、多重起動を禁止するループを入れる。
 
 実行ジョブを停止して、user.blade.php に戻る。
 
+## 検索中にブラウザーが active でないと、pdf が作られない？
+検索終了時に、routeAnalyzer を起動する button を作成する。
+
