@@ -29,3 +29,9 @@ smiles、calonical smiles, date, substance (or Id), search parameters..
 1. routeList
 uniqueId、route1, 
 
+## データベースに関して
+Laravel のデフォルトだと、php でデータベース？は地獄では？<br>
+sqlie by python で実装
+1. web road時に php で python の output を転送して、searchList を表示する。
+1. 作業 1)選択して、onclick でpythonを回して、pdf を作る。
+1. 作業 2)削除
