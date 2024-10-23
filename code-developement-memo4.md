@@ -3,8 +3,8 @@
 smiles 以外の情報の処理、及び、データベース化に関する作業
 
 ## 中間ファイルに関して
-反応式をhoge.txtに書き出すのみでなく、
-Route 1</br>
+反応式をhoge.txtに書き出すのみでなく、<br>
+Route 1<br>
 for each node ....</br>
 [node.visits,node.total_scores,node.depth,node.state.rxn_rule,node.state.rxn_applied_mol_idx])を<br>
 csvで、hoge.txt_infoに書き出しておく。
