@@ -39,6 +39,15 @@ uniqueId、route1,
 
 ## addDb.py
 routeAnalyzer の smiles -> [connect] 作成部分を移植して、データベースに登録する agent を作成する。
+別途必要なデータが、
+1. userId:どこにある？ 
+use Illuminate\Support\Facades\Auth;
+
+// 現在認証しているユーザーを取得
+$user = Auth::user();
+
+// 現在認証しているユーザーのIDを取得
+$id = Auth::id();
 
 ## データベースに関して
 Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
