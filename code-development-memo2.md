@@ -43,7 +43,7 @@ return view('progress')
 4. 終了なら、RerekController.php の milestone に戻る。 
 5. 元の制御に戻る。
 
-## Laravel に関して、途中経過の表示
+## Laravel に関して、途中経過の表示：却下
 非同期プロセスのプロセスハンドラーを、php (server)処理から JS (client)に飛ぶと、PHPに戻った時に、同じハンドルを握る手段が不明（原理的にはオブジェクトをファイル保存、読み出すれば可能のはずだが）。実行結果等はパイプ処理をせずに、stderr, stdout を実ファイルに落とそう。
 
 orignal の処理は変更なし。
@@ -52,7 +52,7 @@ retrek-ui/app/Http/Controllers/RetrekController.php<br>
 標準出力は hoge.stdout/stderr へ。
 catch で error.stop ファイルを作成。
 制御は、proc.blade.php で、javascript のinterval で状況判断。
-## 具体的な作業記録(10152024)却下
+## 具体的な作業記録(10152024)
 1. ReTReK/exe.py をオリジナルに戻す。
 2. 進行中に、Advanced/fromFile ようは、ReTReK/myexe.py に変更
 3. proc.blade.php のテスト
