@@ -37,6 +37,9 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 1. routeList<br>
 uniqueId、route1, 
 
+## addDb.py
+routeAnalyzer の smiles -> [connect] 作成部分を移植して、データベースに登録する agent を作成する。
+
 ## データベースに関して
 Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
 sqlite by python で実装
