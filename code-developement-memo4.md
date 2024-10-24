@@ -27,7 +27,8 @@ Route:1<br>
 
 ## 付随情報、及び、データベースの検討
 smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を利用。
-データベースには、検索id/route [route][node_info]でレコードを作成する。
+レコード(routeList)は、<br>
+#search #route [connect] [smiles] [node_info]
 
 Tableとは？
 1. searchList
