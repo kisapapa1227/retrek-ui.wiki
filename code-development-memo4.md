@@ -37,11 +37,10 @@ routeAnalyzer の smiles -> [connect] 作成部分を移植して、データベ
 1. userId:どこにある？<br> 
 use Illuminate\Support\Facades\Auth;<br> 
 $user = Auth::user();<br> 
-user:{"id":2,"name":"kisa","email":"kisa@kisa","email_verified_at":null,"created_at":"2024-1
-0-03T02:52:27.000000Z","updated_at":"2024-10-03T02:52:27.000000Z"}<br> 
+user:{"id":2,"name":"kisa","email":"kisa@kisa","email_verified_at":null,"created_at":"2024-10-03T02:52:27.000000Z","updated_at":"2024-10-03T02:52:27.000000Z"}
+1. ちょっと卑怯だけど、options は aSync.sh から拾える。<br>
+/usr/bin/python3 /var/www/html/ReTReKpy/exe.py 'Fc1cc(-c2ccccc2C2CCCCC2C2CCCC2)cc(F)c1F' '10' '[5,0.5,2,2,2,1]' '' '50' '' '' '10' '0' '1Gs487zBS0T5h7MxFg42KyrjwYXKX7VI9QSey9e2' 'True' 'ok' 1> /dev/null 2>/dev/null &
 
-// 現在認証しているユーザーのIDを取得
-$id = Auth::id();
 
 ## 付随情報、及び、データベースの検討
 smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を利用。
@@ -50,7 +49,7 @@ smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を�
 
 Tableとは？
 1. searchList<br>
-primary_id, smiles、calonical smiles, date, substance name, search parameters..
+primary_id, smiles、calonical smiles, date, substance name, loop, search parameters..
 UI 上では、、、substance + date で識別？(GUIで smiles の画像を入れるか？ time cost で検討 -> smiles#id.svg でプールしとく)
 1. routeList<br>
 uniqueId、route1, 
