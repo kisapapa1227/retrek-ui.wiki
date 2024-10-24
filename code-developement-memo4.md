@@ -4,10 +4,10 @@ smiles 以外の情報の処理、及び、データベース化に関する作�
 
 ## 中間ファイルに関して
 反応式をhoge.txtに書き出すのみでなく、<br>
-Route 1<br>
-for each node ....</br>
 [node.visits,node.total_scores,node.depth,node.state.rxn_rule,node.state.rxn_applied_mol_idx])を<br>
-csvで、hoge.txt_infoに書き出しておく。
+csvで、hoge.txt_infoに書き出しておく。検索データを保存する場合、重複を除くなどの前処理を行った後、データベースに登録する。
+
+検索済み条件の一覧表示、及び、選択により、任意のタイミングでデータの取り出しを可能とする。
 
 ## RouteAnalyzer の覚書 (多段反応の経路記述）
 rainbow/retrek-ui/public/images/report/JNC_LED.pdf<br>
