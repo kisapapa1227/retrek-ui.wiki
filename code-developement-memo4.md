@@ -16,7 +16,7 @@ rainbow/retrek-ui/public/images/report/JNC_LED.pdf<br>
 Route:1<br>
 ********
 [connect] は、<br>
-[['COc1ccccc1C1CCCCC1C1CCCC1', [3], [], 1, 0.0, 0, 1, [0]], ['Oc1ccccc1C1CCCCC1C1CCCC1', [4], [0], 2, 4.5, 0, 0, [0, 2]], ['O=S(=O)(Oc1ccccc1C1CCCCC1C1CCCC1)C(F)(F)F', [4], [1], 3, 10.0, 0, 0, [1, 2]], ['Fc1cc(-c2ccccc2C2CCCCC2C2CCCC2)cc(F)c1F', [4], [2], -1, 17.5, 0, 0, [0, 1]]]
+[[ 'COc1ccccc1C1CCCCC1C1CCCC1', [3], [], 1, 0.0, 0, 1, [0]], ['Oc1ccccc1C1CCCCC1C1CCCC1', [4], [0], 2, 4.5, 0, 0, [0, 2]], ['O=S(=O)(Oc1ccccc1C1CCCCC1C1CCCC1)C(F)(F)F', [4], [1], 3, 10.0, 0, 0, [1, 2]], ['Fc1cc(-c2ccccc2C2CCCCC2C2CCCC2)cc(F)c1F', [4], [2], -1, 17.5, 0, 0, [0, 1]]]
 ********
 [smiles] は、<br>
 [['[H][H]', 'COc1ccccc1C1=C(C2CCCC2)CCCC1', '>', 'COc1ccccc1C1CCCCC1C1CCCC1'], ['O', 'COc1ccccc1C1CCCCC1C1CCCC1', 'BrB(Br)Br', '>', 'Oc1ccccc1C1CCCCC1C1CCCC1'], ['Oc1ccccc1C1CCCCC1C1CCCC1', 'O=S(=O)(Cl)C(F)(F)F', 'CCN(C(C)C)C(C)C', '>', 'O=S(=O)(Oc1ccccc1C1CCCCC1C1CCCC1)C(F)(F)F'], ['O=C([O-])[O-]', 'OB(O)c1cc(F)c(F)c(F)c1', 'O=S(=O)(Oc1ccccc1C1CCCCC1C1CCCC1)C(F)(F)F', '>', 'Fc1cc(-c2ccccc2C2CCCCC2C2CCCC2)cc(F)c1F']]
