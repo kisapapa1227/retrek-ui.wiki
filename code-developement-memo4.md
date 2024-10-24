@@ -32,14 +32,14 @@ smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を�
 
 Tableとは？
 1. searchList<br>
-smiles、calonical smiles, date, substance (or Id), search parameters..
-機能するためには、一目で何を検索したか分る必要あるが、、、uniqueId=substance + date かな？
+primary_id, smiles、calonical smiles, date, substance name, search parameters..
+UI 上では、、、substance + date で識別？(GUIで smiles の画像を入れるか？ time cost で検討 -> smiles#id.svg でプールしとく)
 1. routeList<br>
 uniqueId、route1, 
 
 ## データベースに関して
-Laravel のデフォルトだと、php でデータベース？は地獄では？<br>
-sqlie by python で実装
+Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
+sqlite by python で実装
 1. web road時に php で python の output を転送して、searchList を表示する。
 1. 作業 1)選択して、onclick でpythonを回して、pdf を作る。
 1. 作業 2)削除
