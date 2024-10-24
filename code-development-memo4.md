@@ -25,6 +25,24 @@ Route:1<br>
 [[2,0.5310596742900088,4,[H:1][H:2].[#6:3]-[#6:4]=[#6:5](-[#6:6])-[#6:7]>>[#6:3]-[#6:4]-[#6:5](-[#6:6])-[#6:7],5,],[39,0.09494514340627902,3,[#8:1].[#6:2]-[#8:3]-[#6:4].[Br:5][#5:6]([Br:7])[Br:8]>>[#6:2]-[#8:3],2,],[208,0.9427429730218958,2,[#6:1]-[#8:2].[#6:3][S:4]([Cl:5])(=[O:6])=[O:7].[#6:8]-[#6:9]-[#7:10](-[#6:11](-[#6:12])-[#6:13])-[#6:14](-[#6:15])-[#6:16]>>[#6:1]-[#8:2][S:4]([#6:3])(=[O:7])=[O:6],2,],[3055,11.246853811596385,1,[#8-:1]-[#6:2](-[#8-:3])=[O:4].[#8:5]-[#5:6](-[#8:7])-[c:8](:[c:9]):[c:10].[F:11][C:12]([F:13])([F:14])[S:15](=[O:16])(=[O:17])[#8:18]-[c:19](:[c:20]):[c:21]>>[c:9]:[c:8](:[c:10])-[c:19](:[c:20]):[c:21],0,3750,9.411197691198417,0,,,]]
 <br>
 
+## addDb.py
+routeAnalyzer の smiles -> [connect] 作成部分を移植して、データベースに登録する agent を作成する。
+
+流れの検討
+1. proc.blade.php : on click （ajax) -> /addDb
+1. RetrekController.php : class addDb ($uid は取れる）
+1. addDb.py
+
+別途必要なデータが、
+1. userId:どこにある？<br> 
+use Illuminate\Support\Facades\Auth;<br> 
+$user = Auth::user();<br> 
+user:{"id":2,"name":"kisa","email":"kisa@kisa","email_verified_at":null,"created_at":"2024-1
+0-03T02:52:27.000000Z","updated_at":"2024-10-03T02:52:27.000000Z"}<br> 
+
+// 現在認証しているユーザーのIDを取得
+$id = Auth::id();
+
 ## 付随情報、及び、データベースの検討
 smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を利用。
 レコード(routeList)は、<br>
@@ -36,18 +54,6 @@ primary_id, smiles、calonical smiles, date, substance name, search parameters..
 UI 上では、、、substance + date で識別？(GUIで smiles の画像を入れるか？ time cost で検討 -> smiles#id.svg でプールしとく)
 1. routeList<br>
 uniqueId、route1, 
-
-## addDb.py
-routeAnalyzer の smiles -> [connect] 作成部分を移植して、データベースに登録する agent を作成する。
-別途必要なデータが、
-1. userId:どこにある？ 
-use Illuminate\Support\Facades\Auth;
-
-// 現在認証しているユーザーを取得
-$user = Auth::user();
-
-// 現在認証しているユーザーのIDを取得
-$id = Auth::id();
 
 ## データベースに関して
 Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
