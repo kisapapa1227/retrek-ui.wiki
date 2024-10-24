@@ -31,10 +31,10 @@ smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を�
 #search #route [connect] [smiles] [node_info]
 
 Tableとは？
-1. searchList
+1. searchList<br>
 smiles、calonical smiles, date, substance (or Id), search parameters..
 機能するためには、一目で何を検索したか分る必要あるが、、、uniqueId=substance + date かな？
-1. routeList
+1. routeList<br>
 uniqueId、route1, 
 
 ## データベースに関して
