@@ -53,10 +53,14 @@ smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を�
 
 Tableとは？
 1. searchList<br>
-primary_id, smiles、calonical smiles, date, substance name, loop, search parameters..
+(id integer primary key, user text, smiles text, cSmiles text, date text, substance text, loop integer, factors text, options text);
 UI 上では、、、substance + date で識別？(GUIで smiles の画像を入れるか？ time cost で検討 -> smiles#id.svg でプールしとく)
-1. routeList<br>
-uniqueId、route1, 
+1. searchTable<br>
+(route int, connect_list text, smiles_list text, info_list text);<br>
+配列を文字列につなげて入れておく。
+1. 文字列から戻す（in readDB.py)<br>
+.....
+
 
 ## データベースに関して
 Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
