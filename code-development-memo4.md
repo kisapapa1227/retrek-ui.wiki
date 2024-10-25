@@ -40,9 +40,11 @@ $user = Auth::user();<br>
 user:{"id":2,"name":"kisa","email":"kisa@kisa","email_verified_at":null,"created_at":"2024-10-03T02:52:27.000000Z","updated_at":"2024-10-03T02:52:27.000000Z"}
 1. ちょっと卑怯だけど、options は aSync.sh から拾えるので、基本的にパラメータの受け渡しなし。<br>
 /usr/bin/python3 /var/www/html/ReTReKpy/exe.py 'Fc1cc(-c2ccccc2C2CCCCC2C2CCCC2)cc(F)c1F' '10' '[5,0.5,2,2,2,1]' '' '50' '' '' '10' '0' '1Gs487zBS0T5h7MxFg42KyrjwYXKX7VI9QSey9e2' 'True' 'ok' 1> /dev/null 2>/dev/null &
-1. Laravel 自体は singleUser singleSession だが、multiUsers login は可能なので、パラレル処理になると Unique id で区別しないと、いろいろかぶる。
-ただし、original の仕様はmutiSession は想定していない。対応するとすれば、関連ファイルを scyn.sh -> ${uid}_scyn.sh とすれば、、、(multiSession が、実用的かはさておき）あとでなおすことになると面倒だから、対応しておく、、、ユーザー管理が、同一ユーザー名可、メアドで判別なので、メアドを流用して、'@.'などの特殊文字を取り除いて、${uid}を作成する。
-1. 中間ファイル等も、${substance}.txt だと、当然かぶる。中間ファイルも${uid}_${substance}.txt と要変更。
+1. Laravel 自体は singleUser singleSession だが、multiUsers login は可能なので、パラレル処理になる可能性があり、 Unique id で区別しないと、いろいろかぶる。
+ただし、original の仕様はmutiSession は想定していない。対応するとすれば、関連ファイルを Unique id で区別して、 scyn.sh -> ${uid}/scyn.sh とすれば、、、(multiSession が、実用的かはさておき）あとでなおすことになると面倒だから、対応しておく、、、ユーザー管理が、同一ユーザー名可、メアドで判別なので、メアドを流用して、'@.'などの特殊文字を取り除いて、${uid}を作成する。
+1. 中間ファイル等も、${substance}.txt だと、当然かぶる。中間ファイルも${uid}/${substance}.txt と要変更。
+1. 対象ファイル、RetrekController.php、exe.py, myMcts_modules.py (fn で上位より貰うので影響なし)、RetrekController.php、routeAnalyzer.py。routeAnalyzer で {substance}が物質名としても表示されるので、むしろ、pathで管理か？
+1. そう言えば、async.sh で exe.py の二重起動を制限している。。。ので、テクニカルには exe.py 起動時に $uid をオプションに入れる必要あり。proc.blade.php でファイルの保存場所が public/images/report　から public/images/$uid/report に変更。askProc の戻りに $uid を追加。
 
 ## 付随情報、及び、データベースの検討
 smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を利用。
