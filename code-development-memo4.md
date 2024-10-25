@@ -3,7 +3,7 @@
 smiles 以外の情報の処理、及び、データベース化に関する作業。検索結果の一覧表示まで
 
 ## 中間ファイルに関して
-反応式をhoge.txtに書き出すのみでなく、<br>
+反応式をhoge.txtに書き出すのみでなく、node情報<br>
 [node.visits,node.total_scores,node.depth,node.state.rxn_rule,node.state.rxn_applied_mol_idx])を<br>
 csvで、hoge.txt_infoに書き出しておく。必要であれば、重複を取り除くなどの前処理を行った後、データベースに登録する。
 ```math
@@ -26,7 +26,7 @@ Route:1<br>
 <br>
 
 ## addDb.py
-routeAnalyzer の smiles -> [connect] 作成部分を移植して、データベースに登録する agent を作成する。
+routeAnalyzer の smiles -> [connect] 作成部分を流用で、データベースに登録する agent を作成する。
 
 流れの検討
 1. proc.blade.php : on click （ajax) -> /addDb
@@ -34,15 +34,15 @@ routeAnalyzer の smiles -> [connect] 作成部分を移植して、データベ
 1. addDb.py
 
 データフローの確認、
-1. userId:どこでにある？どこで管理？<br> 
+1. userId:どこにある？どこで管理？<br> 
 use Illuminate\Support\Facades\Auth;<br> 
 $user = Auth::user();<br> 
 user:{"id":2,"name":"kisa","email":"kisa@kisa","email_verified_at":null,"created_at":"2024-10-03T02:52:27.000000Z","updated_at":"2024-10-03T02:52:27.000000Z"}
-1. ちょっと卑怯だけど、options は aSync.sh から拾える。基本的にパラメータの受け渡しなしで行ける。<br>
+1. ちょっと卑怯だけど、options は aSync.sh から拾えるので、基本的にパラメータの受け渡しなし。<br>
 /usr/bin/python3 /var/www/html/ReTReKpy/exe.py 'Fc1cc(-c2ccccc2C2CCCCC2C2CCCC2)cc(F)c1F' '10' '[5,0.5,2,2,2,1]' '' '50' '' '' '10' '0' '1Gs487zBS0T5h7MxFg42KyrjwYXKX7VI9QSey9e2' 'True' 'ok' 1> /dev/null 2>/dev/null &
-1. Laravel 自体は singleUser singleSession だが、multiUsers login は可能なので Unique user id で区別しないと、いろいろかぶる。
-ただし、original の仕様は対応していない。(multisession が、実用的かはさておき）対応するとすれば、関連ファイルを scyn.sh -> ${uid}_scyn.sh などで対応する必要がある。。。あとでなおすことになると面倒だから、対応しておくか、、。ユーザー管理が、同一ユーザー名可、メアドで判別なので、メアドが
-1. 中間ファイル等も、。
+1. Laravel 自体は singleUser singleSession だが、multiUsers login は可能なので、パラレル処理になると Unique id で区別しないと、いろいろかぶる。
+ただし、original の仕様は対応していない。対応するとすれば、関連ファイルを scyn.sh -> ${uid}_scyn.sh などで対応する必要がある、、、(multisession が、実用的かはさておき）あとでなおすことになると面倒だから、対応しておく、、、ユーザー管理が、同一ユーザー名可、メアドで判別なので、メアドを流用して、'@.'などの解特殊文字を取り除いて、${uid}を作成する。
+1. 中間ファイル等も、${substance}.txt だと、当然かぶる。
 
 ## 付随情報、及び、データベースの検討
 smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を利用。
