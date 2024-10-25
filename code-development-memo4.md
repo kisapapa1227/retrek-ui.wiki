@@ -43,7 +43,7 @@ user:{"id":2,"name":"kisa","email":"kisa@kisa","email_verified_at":null,"created
 1. Laravel 自体は singleUser singleSession だが、multiUsers login は可能なので、パラレル処理になる可能性があり、 Unique id で区別しないと、いろいろかぶる。
 original の仕様はmultiSession は想定していない。(multiSession が、実用的かはさておき）あとでなおすことになると面倒だから、関連ファイルを Unique id で区別して、 実行は scyn.sh -> ${uid}_scyn.sh で対応、、、、ユーザー管理が、同一ユーザー名に寛大、メアドで判別なので、メアドを流用して、'@.'などの特殊文字を取り除いて、${uid}を作成する。中間ファイルはpublic/images/${uid}に保存。
 1. 対象ファイル、RetrekController.php、exe.py, myMcts_modules.py (fn で上位より貰うので影響なし)、RetrekController.php、routeAnalyzer.py。
-1. そう言えば、async.sh で (ps aux | grep exe.py)で二重起動を制限している。。。ので、テクニカルには exe.py に引数に $uid を追加で、(grep $uid) で処理。
+1. そう言えば、async.sh で (ps aux | grep exe.py)で二重起動を制限している。。。ので、テクニカルには exe.py の引数に $uid を追加で、(grep $uid) で検索ユーザーを判別すｒ。
 1. レポートの保存場所も、public/images/report から public/images/$uid/report に変更。データの受け渡し、askProc の戻りに $uid を追加し、proc.blade.php に戻す。
 
 ## 付随情報、及び、データベースの検討
