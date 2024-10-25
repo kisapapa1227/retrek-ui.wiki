@@ -30,17 +30,16 @@ routeAnalyzer の smiles -> [connect] 作成部分を移植して、データベ
 
 流れの検討
 1. proc.blade.php : on click （ajax) -> /addDb
-1. RetrekController.php : class addDb ($uid は取れる）
+1. RetrekController.php : class addDb
 1. addDb.py
 
-別途必要なデータが、
-1. userId:どこにある？<br> 
+データフローの確認、
+1. userId:どこでにある？どこで管理？<br> 
 use Illuminate\Support\Facades\Auth;<br> 
 $user = Auth::user();<br> 
 user:{"id":2,"name":"kisa","email":"kisa@kisa","email_verified_at":null,"created_at":"2024-10-03T02:52:27.000000Z","updated_at":"2024-10-03T02:52:27.000000Z"}
-1. ちょっと卑怯だけど、options は aSync.sh から拾える。<br>
+1. ちょっと卑怯だけど、options は aSync.sh から拾える。基本的にパラメータの受け渡しなしで行ける。<br>
 /usr/bin/python3 /var/www/html/ReTReKpy/exe.py 'Fc1cc(-c2ccccc2C2CCCCC2C2CCCC2)cc(F)c1F' '10' '[5,0.5,2,2,2,1]' '' '50' '' '' '10' '0' '1Gs487zBS0T5h7MxFg42KyrjwYXKX7VI9QSey9e2' 'True' 'ok' 1> /dev/null 2>/dev/null &
-
 
 ## 付随情報、及び、データベースの検討
 smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を利用。
