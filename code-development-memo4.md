@@ -4,7 +4,7 @@
 
 ## 中間ファイルに関して
 反応式をhoge.txtに書き出すのみでなく、node情報<br>
-[node.visits,node.total_scores,node.depth,node.state.rxn_rule,node.state.rxn_applied_mol_idx])を<br>
+[node.visits,node.total_scores,node.depth,node.state.rxn_rule,node.state.rxn_applied_mol_idx]を<br>
 csvで、hoge.txt_infoに書き出しておく。必要であれば、重複を取り除くなどの前処理を行った後、データベースに登録する。
 ```math
 x^{\prime}=\frac{\alpha}{\sum_{-\inf}^{\inf}\frac{\Delta x}{\lim_{n \to 0}x}}\hspace{10ex}
