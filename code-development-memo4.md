@@ -55,12 +55,18 @@ Tableとは？
 1. searchList<br>
 (id integer primary key, user text, smiles text, cSmiles text, date text, substance text, loop integer, factors text, options text);
 UI 上では、、、substance + date で識別？(GUIで smiles の画像を入れるか？ time cost で検討 -> smiles#id.svg でプールしとく)
+1. parent(id integer, total text, sub text)
 1. searchTable<br>
 (route int, connect_list text, smiles_list text, info_list text);<br>
 配列を文字列につなげて入れておく。
 1. 文字列から戻す（in readDB.py)<br>
 .....
 
+## routeAnalyzer を分割、変更して
+1. データーベースへの書き込み
+1. データベースから描画
+1. getSmiles が(file->)からデータベースで大きく変更。i.e.) all=readlines がなくなる。
+searchTable{id}(route int,)
 
 ## データベースに関して
 Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
