@@ -63,10 +63,8 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 .....
 
 ## routeAnalyzer を分割、変更して
-1. データーベースへの書き込み
-1. データベースから描画
-1. getSmiles が(file->)からデータベースで大きく変更。i.e.) all=readlines がなくなる。
-searchTable{id}(route int,)
+1. データーベースへの書き込み(ローカルでは、addDb.py)
+1. データベースから描画(ローカルでは、readDb.py)
 
 ## データベースに関して
 Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
