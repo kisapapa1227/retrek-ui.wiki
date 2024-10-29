@@ -69,8 +69,9 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 1. データーベースへの書き込み(addDb.py)
 1. データベースから描画(readDb.py)
 
-## データベースに関して
-
+## データベースのインターフェースに関して
+1. user.blade.php にデータベースへ接続を入れる。advanced,FromFile, database
+1. RetrekController.php : class database <-- exepy 一端にとんでから、ほかに行く？ 
 1. web road時に php で python の output を転送して、searchList を表示する。
 1. 作業 1)選択して、onclick でpythonを回して、pdf を作る。
 1. 作業 2)削除
