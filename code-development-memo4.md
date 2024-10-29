@@ -47,6 +47,9 @@ original の仕様はmultiSession は想定していない。(multiSession が�
 1. レポートの保存場所も、public/images/report から public/images/$uid/report に変更。データの受け渡し、askProc の戻りに $uid を追加し、proc.blade.php に戻す。
 
 ## 付随情報、及び、データベースの検討
+Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
+sqlite by python で実装<br>
+
 smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を利用。
 レコード(routeList)は、<br>
 #search #route [connect] [smiles] [node_info]
@@ -63,12 +66,11 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 .....
 
 ## routeAnalyzer を分割、変更して
-1. データーベースへの書き込み(ローカルでは、addDb.py)
-1. データベースから描画(ローカルでは、readDb.py)
+1. データーベースへの書き込み(addDb.py)
+1. データベースから描画(readDb.py)
 
 ## データベースに関して
-Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
-sqlite by python で実装
+
 1. web road時に php で python の output を転送して、searchList を表示する。
 1. 作業 1)選択して、onclick でpythonを回して、pdf を作る。
 1. 作業 2)削除
