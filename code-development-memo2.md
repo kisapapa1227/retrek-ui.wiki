@@ -1,5 +1,5 @@
 ## 10042024 からの作業内容
-まずは、advanced mode での出力用　web の設計
+## advanced mode の処理状況、web の設計
 
 ## 処理の流れを検討
 
