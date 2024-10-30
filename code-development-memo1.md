@@ -1,4 +1,5 @@
-だいたい 09202024 までの作業<br>
+## だいたい 09202024 までの作業<br>
+## Advanced mode: pdf/pptx で反応図作成のメモ
 出力結果を pdf/pptx 形式で作成するために、python のパッケージを追加</br>
 
 pip install IPython, reportLab, svglib<br>
