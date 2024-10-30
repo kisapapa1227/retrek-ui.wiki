@@ -58,7 +58,7 @@ smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を�
 1. searchList#検索条件<br>
 (id integer primary key, user text, smiles text, cSmiles text, date text, substance text, loop integer, factors text, options text);
 UI 上では、、、substance + date で識別？(GUIで smiles の画像を入れるか？ time cost で検討 -> smiles#id.svg でプールしとく)
-1. parent(id integer, total text, sub text)#検索結果(route)の独立性
+1. parent(id integer, total text, sub text)#検索結果(route)の独立性: title page の関係図
 1. searchTable#Id #検索結果<br>
 (route int, connect_list text, smiles_list text, info_list text);<br>
 配列を文字列につなげて入れておく。
