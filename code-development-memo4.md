@@ -1,6 +1,6 @@
 #2024/10/22 からの作業
 
-主にデータベース化に関する作業（ユーザー管理含む）から検索結果の一覧表示まで
+主にデータベース化に関する作業（ユーザー管理含む）
 
 ## 中間ファイルに関して
 反応式をhoge.txtに書き出すのみでなく、node情報<br>
@@ -68,14 +68,3 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 ## routeAnalyzer を分割、変更して
 1. データーベースへの書き込み(addDb.py)
 1. データベースから描画(readDb.py)
-
-## データベースのインターフェースに関して
-1. user.blade.php にデータベースへの編集画面の呼び出し経路を入れる。advanced,FromFile, database
-1. RetrekController.php : class database <-- exepy 一端にとんでから、ほかに行く？ 
-    1. ~~そのまま、PHP で database.blade.php に行くか~~　学習コストめんどい
-    1. python に json を作らせて、その戻り値で dagabase.blade.php に行くか？
-1. web road時に php で python の output を転送して、searchList を表示する。
-1. 作業 1)選択して、onclick でpythonを回して、pdf を作る。
-1. 作業 2)削除
-
-~~python に json を作らせて、その戻り値で dagabase.blade.php に行くか？~~
