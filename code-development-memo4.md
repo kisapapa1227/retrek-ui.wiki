@@ -47,19 +47,19 @@ original の仕様はmultiSession は想定していない。(multiSession が�
 1. レポートの保存場所も、public/images/report から public/images/$uid/report に変更。データの受け渡し、askProc の戻りに $uid を追加し、proc.blade.php に戻す。
 
 ## 付随情報、及び、データベースの検討
-Laravel のデフォルトだと、php でデータベースのハンドリング？は地獄では？<br>
+Laravel のデフォルトだと、データベースのハンドリングはPHPだが、細かい処理では地獄では？<br>
 sqlite by python で実装<br>
 
 smiles に関しては、routeAnalyer で処理した、smiles 情報[route]を利用。
 レコード(routeList)は、<br>
 #search #route [connect] [smiles] [node_info]
 
-Tableとは？
-1. searchList<br>
+## Tableは?
+1. searchList#検索条件<br>
 (id integer primary key, user text, smiles text, cSmiles text, date text, substance text, loop integer, factors text, options text);
 UI 上では、、、substance + date で識別？(GUIで smiles の画像を入れるか？ time cost で検討 -> smiles#id.svg でプールしとく)
-1. parent(id integer, total text, sub text)
-1. searchTable<br>
+1. parent(id integer, total text, sub text)#検索結果(route)の独立性
+1. searchTable#Id #検索結果<br>
 (route int, connect_list text, smiles_list text, info_list text);<br>
 配列を文字列につなげて入れておく。
 1. 文字列から戻す（in readDB.py)<br>
