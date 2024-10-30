@@ -78,4 +78,4 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 - 作業 1)選択して、onclick でpythonを回して、pdf を作る。
 - 作業 2)削除
 
-~~ python に json を作らせて、その戻り値で dagabase.blade.php に行くか？~~
+~~python に json を作らせて、その戻り値で dagabase.blade.php に行くか？~~
