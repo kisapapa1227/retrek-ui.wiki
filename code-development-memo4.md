@@ -77,3 +77,11 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 1. web road時に php で python の output を転送して、searchList を表示する。
 1. 作業 1)選択して、onclick でpythonを回して、pdf を作る。
 1. 作業 2)削除
+
+- user.blade.php にデータベースへ接続を入れる。advanced,FromFile, database
+- RetrekController.php : class database <-- exepy 一端にとんでから、ほかに行く？ 
+  - そのまま、PHP で database.blade.php に行くか
+  - python に json を作らせて、その戻り値で dagabase.blade.php に行くか？
+- web road時に php で python の output を転送して、searchList を表示する。
+- 作業 1)選択して、onclick でpythonを回して、pdf を作る。
+- 作業 2)削除
