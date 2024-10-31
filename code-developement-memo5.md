@@ -3,7 +3,7 @@
 ## データベースのインターフェースに関して
 ## 流れの概要
 
-1. user.blade.php から RetrekController.php に飛んで、readTable.py を同期で呼び出し、結果をjson で貰って、db.blade.php に渡す。
+1. user.blade.php から RetrekController.php に飛んで、readTb.py を同期で呼び出し、戻り値をjson でdb.blade.php に渡す。
 1. db.blade.php で検索データの表記
     1. 条件件検索。
     1. pdf/ppt を作る。
@@ -18,3 +18,12 @@
 1. web road時に php で python の output を転送して、searchList を表示する。
 1. 作業 1)選択して、onclick でpythonを回して、pdf を作る。
 1. 作業 2)削除
+
+## php -> javascript へのテーブルデータの受け渡し
+1. readDb -> RetrekControl.php は、stdout 渡しになるので、、、
+    1. searchList(id, user, uname, email, smiles, cSmiles, date, substance, loop, factors, options text);')
+    2. レコード毎の JsonArray を作ろうとしたら悪戦苦闘。長いけど、id[],user[]と個別に渡そう）
+    1. readDb 側は、table<--record1###record2###で、record<-field1##field2##をexplode で切り分け、field 毎に配列に入れる。<--- record0はfield の名前を入れて自動化。 
+1. RetrekControl.php -> db.blade.php は、json 渡し
+    1. RetrekControl は、view（'db',compact(field1, field2,,,))
+    1.  受け取る側は、{{$name}} or name=@json($name)
