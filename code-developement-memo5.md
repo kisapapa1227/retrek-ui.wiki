@@ -31,3 +31,4 @@ $prm['name']= $fieldName()、$prm['body']=$table();で受け渡し。
     1.  受け取る側は、fname=@json($name), table=@json($body)<-- fname はフィールドネームの配列、table=array{$fname}[]
 
 ## 表を書こう(bd.blade.php)
+1. table のidでエレメントを取って、row db だが、、、　表の位置が思たところにマップしない
