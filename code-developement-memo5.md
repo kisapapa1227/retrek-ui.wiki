@@ -22,7 +22,7 @@
 ## php -> javascript へのテーブルデータの受け渡し
 1. readDb -> RetrekControl.php は、stdout 渡しになるので、、、
     1. searchList(id, user, uname, email, smiles, cSmiles, date, substance, loop, factors, options text);')
-    2. レコード毎の JsonArray を作ろうとしたら悪戦苦闘。長いけど、id[],user[]と個別に渡そう）
+    2. レコード毎の JsonArray を作ろうとしたら悪戦苦闘。長いけど、id[],user[]と個別に渡そう。
     1. readDb 側は、table<--record1###record2###で、record<-field1##field2##をexplode で切り分け、field 毎に配列に入れる。<--- record0はfield の名前を入れて自動化。 
     1. RetreckContro.php では、$record=explode("###",$table)でレコードの切り分け、field=exploe("##",$record)でフィールとの切り分け。
 $prm['name']= $fieldName()、$prm['body']=$table();で受け渡し。
@@ -31,4 +31,5 @@ $prm['name']= $fieldName()、$prm['body']=$table();で受け渡し。
     1.  受け取る側は、fname=@json($name), table=@json($body)<-- fname はフィールドネームの配列、table=array{$fname}[]
 
 ## 表を書こう(bd.blade.php)
-1. table のidでエレメントを取って、row db だが、、、　表の位置が思たところにマップしない
+1. table のidでエレメントを取って、checkBox をつけてレコードを選択
+1. onClick ajax で、作画させる、、、dbAction
