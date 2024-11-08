@@ -10,12 +10,12 @@
     1. 削除する。
 
 ## データベースのインターフェースに関して
-1. user.blade.php に呼び出し経路を入れる。advanced,FromFile, database
-1. RetrekController.php : class database <-- exepy 一端にとんでから、ほかに行く？ 
+1. user.blade.php にデータベース管理画面を呼び出す経路を入れる。advanced,FromFile, database
+1. RetrekController.php : class database <-- exepy に一端とんでから、ほかに行く？ 
     1. async.sh の変更：username/email をフィールドとして入れておく。
     1. ~~そのまま、PHP で database.blade.php に行くか~~　学習コストめんどい
     1. python に json を作らせて、その戻り値で db.blade.php に行くか？
-1. web road時に php で python の output を転送して、searchList を表示する。
+1. web load時に php で python の output を転送して、searchList を表示する。
 1. 作業 1)選択して、onclick でpythonを回して、pdf を作る。
 1. 作業 2)削除
 
@@ -30,6 +30,10 @@ $prm['name']= $fieldName()、$prm['body']=$table();で受け渡し。
     1. RetrekControl は、view（'db',$prm);
     1.  受け取る側は、fname=@json($name), table=@json($body)<-- fname はフィールドネームの配列、table=array{$fname}[]
 
-## 表を書こう(bd.blade.php)
+## 表を書こう(bd.blade.php) onclick の流れ
 1. table のidでエレメントを取って、checkBox をつけてレコードを選択
-1. onClick ajax で、作画させる、、、dbAction
+1. onClick ajax で RetrekController.py -> dbAction に飛ぶ
+1. テーブルを削除するときは、script の読み直しが必要、、、か
+1. pdf は ajax で書く、、、か、あれば、radio button の段階で表示か？　-> ないけど作りますか？的な
+1. pptx は popup で作って、ダウンロードか？ 
+readDb.py
