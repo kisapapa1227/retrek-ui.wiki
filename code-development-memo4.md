@@ -67,4 +67,6 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 
 ## routeAnalyzer を分割、変更して
 1. データーベースへの書き込み(addDb.py)
+async.sh から必要な情報を取得する：デバッグモード以外で引数はない。
 1. データベースから描画(readDb.py)
+python3 readDb.py -id #n (id number in database)
