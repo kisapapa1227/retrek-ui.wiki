@@ -37,3 +37,15 @@ $prm['name']= $fieldName()、$prm['body']=$table();で受け渡し。
 1. pdf は ajax で書く、、、か、あれば、radio button の段階で表示か？　-> ないけど作りますか？的な
 1. pptx は popup で作って、ダウンロードか？ 
 readDb.py
+
+## show pdf に関して
+1. radioButton : id　で 結果(pdf)を表示する　id を選択する。 
+1. cellText.setAttribute('onchange','showPdf(this)');でイベントをつける
+1. id の変更時に、showPdf()が呼ばれ、 ajax で　/dbAction を呼び出す。id=id, oper=askPdf
+1. dbAction 
+
+## 処理を行う (in db.blade.php)
+1. radioButton を作る。show pdf/download as pptx/delete record
+1. "処理を行う" button をつける。obclick=proc()
+1. proc()- radiButtoon のchecked を探して処理
+1. 1:showPdf -> aax
