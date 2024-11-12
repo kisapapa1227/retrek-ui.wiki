@@ -44,10 +44,17 @@ readDb.py
 1. id の変更時に、showPdf()が呼ばれ、 ajax で　/dbAction を呼び出す。id=id, oper=askPdf
 1. dbAction で、readDb.py -id #id が同期でよばれ、ファイル名を戻す。
 1. readDb.py で（オプションあり）、pdf が存在しなければ作る。あれば、作らない、強制的に作る、-force
-1. 
+
+## 結果(pptx)のdownloadに関して*
+1. 処理ボタンで proc()へ飛ぶ。 (in db.blade.php)
+1. radiobutton で、show pdf/download as pptx/delete record を判別。
+1. proc()- bts=getElementsByName("pid") のchecked を探して処理:pid=bt.id.split(":")[1]
+1. ファイル名を"日付+物質名"。forDownload(pid,oper,filename)にファイルの作成とダウンロードを関数化
+1. ajax で、/dbAction で id=pid, oper=askPptx で呼び出す・
+1. （多分可能だけど）複数ダウンロードする、許可を求められたり、挙動不審なので、id がセレクトされてるものをひとつづつダウンロードに変更。
 
 ## 処理を行う (in db.blade.php)
 1. radioButton を作る。show pdf/download as pptx/delete record
-1. "処理を行う" button をつける。obclick=proc()
-1. proc()- radioButton のchecked を探して処理
+1. "処理を行う" button をつける。onclick=proc()
+1. proc()- bts=getElementsByName("pid") のchecked を探して処理:pid=bt.get
 1. 1:showPdf -> aax
