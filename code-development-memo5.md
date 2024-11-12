@@ -3,7 +3,7 @@
 ## データベースのインターフェースに関して
 ## 流れの概要
 
-1. user.blade.php から RetrekController.php に飛んで、readTb.py を同期で呼び出し、戻り値をjson でdb.blade.php に渡す。
+1. user.blade.php で Database を選択し「検索」で、 RetrekController.php に飛んで、readDb.py を同期で呼び出し、戻り値をjson でdb.blade.php に渡す。
 1. db.blade.php で検索データの表記
     1. 条件件検索。
     1. pdf/ppt を作る。
@@ -22,7 +22,7 @@
 ## php -> javascript へのテーブルデータの受け渡し
 1. readDb -> RetrekControl.php は、stdout 渡しになるので、、、
     1. searchList(id, user, uname, email, smiles, cSmiles, date, substance, loop, factors, options text);')
-    2. レコード毎の JsonArray を作ろうとしたら悪戦苦闘。長いけど、id[],user[]と個別に渡そう。
+    2. レコード毎の JsonArray を作ろうとしたら悪戦苦闘。フィールドごとに配列を作り、id[],user[]と個別に渡そう。
     1. readDb 側は、table<--record1###record2###で、record<-field1##field2##をexplode で切り分け、field 毎に配列に入れる。<--- record0はfield の名前を入れて自動化。 
     1. RetreckContro.php では、$record=explode("###",$table)でレコードの切り分け、field=exploe("##",$record)でフィールとの切り分け。
 $prm['name']= $fieldName()、$prm['body']=$table();で受け渡し。
@@ -31,18 +31,19 @@ $prm['name']= $fieldName()、$prm['body']=$table();で受け渡し。
     1.  受け取る側は、fname=@json($name), table=@json($body)<-- fname はフィールドネームの配列、table=array{$fname}[]
 
 ## 表を書こう(bd.blade.php) onclick の流れ
-1. table のidでエレメントを取って、checkBox をつけてレコードを選択
-1. onClick ajax で RetrekController.py -> dbAction に飛ぶ
+1. table のidでエレメントを取って、checkBox をつけてレコードを作成
+1. onClick ajax で RetrekController.py -> dbAction に飛ぶ*1
 1. テーブルを削除するときは、script の読み直しが必要、、、か
 1. pdf は ajax で書く、、、か、あれば、radio button の段階で表示か？　-> ないけど作りますか？的な
 1. pptx は popup で作って、ダウンロードか？ 
 readDb.py
 
-## 結果(pdf)の表示に関して
+## 結果(pdf)の表示に関して*1
 1. radioButton : id　で 結果(pdf)を表示する。　id を選択する。 
 1. cellText.setAttribute('onchange','showPdf(this)');でボタンにイベントをつける
 1. id の変更時に、showPdf()が呼ばれ、 ajax で　/dbAction を呼び出す。id=id, oper=askPdf
 1. dbAction で、readDb.py -id #id が同期でよばれ、ファイル名を戻す。
+1. readDb.py で（オプションあり）、pdf が存在しなければ作る。あれば、作らない、強制的に作る、-force
 1. 
 
 ## 処理を行う (in db.blade.php)
