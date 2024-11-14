@@ -53,8 +53,7 @@ readDb.py
 1. ajax で、/dbAction で id=pid, oper=askPptx で呼び出す・
 1. （多分可能だけど）複数ダウンロードする、許可を求められたり、挙動不審なので、id がセレクトされてるものをひとつづつダウンロードに変更。
 
-## 処理を行う (in db.blade.php)
-1. radioButton を作る。show pdf/download as pptx/delete record
-1. "処理を行う" button をつける。onclick=proc()
-1. proc()- bts=getElementsByName("pid") のchecked を探して処理:pid=bt.get
-1. 1:showPdf -> aax
+## レコードの削除
+1. pdf/pptx の処理と共通化。oper=drop として、readDb.py で処理。
+1. bd.blade.php の戻り値を、data.pdf=reload として、テーブルの描画のために location.reload する。
+
