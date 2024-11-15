@@ -57,3 +57,7 @@ readDb.py
 1. pdf/pptx の処理と共通化。oper=drop として、readDb.py で処理。
 1. bd.blade.php の戻り値を、data.pdf=reload として、テーブルの描画のために location.reload する。
 
+## データベース情報のダウンロード
+1. smiles/nodes は、テキストファイルでダウンロード
+1. pdf/pptx と共通処理。oper='db'
+
