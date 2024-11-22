@@ -11,4 +11,6 @@
     1. wk.innerHTML="strings"/"<img src=hoge height='200px'>";の切り替えで行ける
 1. smiles image を作るタイミング。
     1. データベースに登録するとき
-    1. 上の切り替えで無いとき
+    1. 上の切り替えで無いとき:Image オブジェクトを作って、onload でエラーになったらキャッチで処理
+1. smiles images の作成
+    1. pdf/pptx と共通処理：ajax /dbAction,id=pid,oper=thumnail
