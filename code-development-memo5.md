@@ -50,7 +50,7 @@ readDb.py
 1. radiobutton で、show pdf/download as pptx/delete record を判別。
 1. proc()- bts=getElementsByName("pid") のchecked を探して処理:pid=bt.id.split(":")[1]
 1. ファイル名を"日付+物質名"。forDownload(pid,oper,filename)にファイルの作成とダウンロードを関数化
-1. ajax で、/dbAction で id=pid, oper=askPptx で呼び出す・
+1. ajax で、/dbAction を id=pid, oper=askPptx で呼び出す・
 1. （多分可能だけど）複数ダウンロードする、許可を求められたり、挙動不審なので、id がセレクトされてるものをひとつづつダウンロードに変更。
 
 ## レコードの削除
@@ -58,6 +58,5 @@ readDb.py
 1. bd.blade.php の戻り値を、data.pdf=reload として、テーブルの描画のために location.reload する。
 
 ## データベース情報のダウンロード
-1. smiles/nodes は、テキストファイルでダウンロード
+1. smiles/nodes を、テキストファイルでダウンロード
 1. pdf/pptx と共通処理。oper='db'
-
