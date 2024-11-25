@@ -33,7 +33,7 @@ public function askProc()...どこまで処理が終わったかを戻すを作�
 
 ## 非同期では、python が動かない件
 原因究明、解決は保留。システムコマンド、スクリプトは実行できるので、非同期の場合は、コマンドをスクリプトファイルに吐き出して、shでスクリプトファイルを起動。
-<-- ただし、(状況から判断して)プロセスが起動する前に return すると落ちる。原因は不明だが、適当な時間 sleep で待機後、return で解決。i.e.)process.start();sleep(20);return view(proc, [op1, op2,,,]);</br>
+~~<-- ただし、(状況から判断して)プロセスが起動する前に return すると落ちる。原因は不明だが、適当な時間 sleep で待機後、return で解決。i.e.)process.start();sleep(20);return view(proc, [op1, op2,,,]);</br>~~
 <-- ps aux | grep sail | grep python | grep exe.py と同等のコードで実行確認後に戻るように変更 (数秒で行ける）
 
 ## お約束で、パイプのバッファーオーバーフロー問題
