@@ -69,7 +69,7 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 1. データーベースへの書き込み(addDb.py)
       1. ~~async.sh から必要な情報を取得する：デバッグモード以外で引数はない。~~
       1. $user 管理に伴い、addDB.py -u $userId; $userIdの指定は必須。
-      1. /.addDb (RetrekController.php) -> process
+      1. /.addDb (RetrekController.php) -> process(python3, addDB,,,,)
       1. proc.blade.php (onclick=AddDb; ajax)で ./addDb (RetrekController.php)へ
 1. データベースから描画(readDb.py)
       1. python3 readDb.py -id #n (id number in database)
