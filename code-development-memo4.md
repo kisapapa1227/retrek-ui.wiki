@@ -73,3 +73,8 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
       1. proc.blade.php (onclick=AddDb; ajax)で ./addDb (RetrekController.php)へ
 1. データベースから描画(readDb.py)
       1. python3 readDb.py -id #n (id number in database)
+
+## user id : Auth::user() に関して
+1. user.blade.php と proc.blade.php から、RetrekController.php を呼び出したとき、渡されている Auth::user()が異なる。正しくは、user.blade.php から呼び出した時の値が欲しい。
+1. 正しく理解、正しく対応。学習コストが払えない！
+1. user.blade.php -> RetrekContrller.php -> (async exe.py) + return view('proc') : user.blade.php ここで渡す ->  proc.blade.php -> ajax (proc+addDB) -> RetrecController.php
