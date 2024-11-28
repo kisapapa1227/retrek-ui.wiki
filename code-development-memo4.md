@@ -81,4 +81,4 @@ UI 上では、、、substance + date で識別？(GUIで smiles の画像を入
 1. addDb.py : stdout に substance の情報を混ぜて、RetrekController.php で切り出して、proc.blade.php に戻して、*** is saved. と表示する。
 
 ## 経過時間の表示
-1. pro
+1. 経過時間（１秒ごとの割り込み）、及び、１０秒に一回程度
