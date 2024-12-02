@@ -1,5 +1,5 @@
 ## 12/02/2024 version 1.1
-データベースの実装と 探索結果の pdf/pptx ファイル化</br>
+データベースの実装と 探索結果の pdf/pptx ファイル化<br>
 変更ファイル
 * app/Http/Controllers/RetrekController.php
 * resources/views/user.balde.php
