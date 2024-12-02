@@ -4,6 +4,8 @@
 * app/Http/Controllers/RetrekController.php
 * resources/views/user.balde.php
 * routes/web.php
+* ReTReKpy/exe.py
+* ReTReKpy/myMcts_modules.py
 
 追加
 * ReTReKpy/make_reports/readDb.py
