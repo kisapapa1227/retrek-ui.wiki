@@ -28,7 +28,10 @@ svg2rlg では px の前にスペースを入れてはいけない。
 ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画像サイズ(ix、iy)を取り出す。
 1. pptx では解像度が低い+線が太すぎる。svg 内の stroke-width=2.0px -> 1.0pxに変更。mag=360;convert -density mag に変更
 1. 位置合わせ：基本は pdf(x,y)で合わせる。pptx の座標系は右上原点で、図の張り込みも、右上指定。<br>
-高さは identify で 画像サイズ(ix,iy)を取得して、矢印は self.scale\*0.5, 触媒は self.scale\*0.55, 成果物は self.scale\*0.5-iy/2.0\*drawing.renderScaleで調整
+高さは identify で 画像サイズ(ix,iy)を取得して、矢印は self.scale\*0.5、 触媒は self.scale\*0.55、 成果物は self.scale\*0.5-iy/2.0\*drawing.renderScaleで調整
 （高さ方向は調整 ok)
-1. 横がずれる。作り直し。
+
+## 表示するイメージサイズを反映して、x座標の計算
+1. 基本的には逐次処理。最初の smiles をx0から始める。当然、サイズがあるので、ix,iy=getImageSize(fn)で関数化
+1. x0 で図を描く。矢印の始点 ax=x0+ix+page.scale/10;触媒の大きさを計算
 
