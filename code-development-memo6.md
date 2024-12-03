@@ -15,6 +15,14 @@
 1. smiles images の作成
     1. pdf/pptx と共通処理：ajax /dbAction,id=pid,oper=thumbnail
 
-## pdf/pptx の座標の計算を修正する。
-1. まず、svg を余白を取る手順を加える。
+## pdf/pptx の refinement
+1. svg の余白を取る。
 2. 位置を、ざっくりとして box 計算でなく、pixel で合わせる。
+
+## svg の余白に関して
+1. html で smiles を表示するために、作成したルーチンでは整合性が不十分で、svg2rlg がエラーで落ちる。<br>
+easy: < width='200 px' height='101 px' viewBox='0 51 200 101'>
+< width='200px' height='200px' viewBox='0 0 200 200'>
+svg2rlg では、px の前にスペースを入れてはいけない様だ。
+1. 大きさ
+
