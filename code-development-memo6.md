@@ -38,7 +38,7 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 
 ## readDb.py の改修に関して
 1. connect <br>
-[a0,[a1],[a2],a3,a4,a5,a6,a[7]]
+[a0,[a1],[a2],a3,a4,a5,a6,[a7]]
 1. a0: 開始の smiles
 1. a1: 対応する smiles #id
 1. a2: 親の番号：[],len(a2)<1 なら開始の反応
@@ -48,3 +48,28 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 1. a6: 開始の場合にどれがstarting material かを決める(分子量・similarity)
 1. a7:
 
+## 描き方：準備(開始の (x,y)座標？)：つなげといて、後で分割すればいい。
+1. regDone=[]；処理済み
+1. 最も早い len(a2)<1を探す。->  start_num 
+1. 繰り返しの始まり:regDone.append(#n)
+2. xx=ox+image_size[fn].x+mg dict[#n]=[ox,depth=0,oy]; connect[#n].a5=0;
+1. len(a2)>1 ならば、tmp_goal.append(a2[1:])で保存しておく。
+1. 長さを計算する。xx+=image_size[fn].x+mg(for fn in fns)
+1. n=a3[0];if n>-1: 反復を繰り返す。--> goal_xx=xx
+1. * retrograde procedure *
+1. while(len(tmp_goal)); n=tmp_goal.pop()
+1. parent=connect[#n].a2;connect[#n].a5=connect[#parent].a5-1
+1. 繰り返し while (#n>-1)
+1. 長さを計算する。xx+=image_size[fn].x+mg(for fn in fns)
+1. dict[#n]=dict[#parent][0]-xx
+1. l=connect[#n].a2:if l>1:tmp_goal.append(a2[1:]);elif l>0; #n=connect[#n];else #n=-1;
+1. * divide sequence as sequence lines *
+1. while x_step < xxx; x_step+=x_sep
+1. 繰り返し (for all)
+1. if dict[#n][0]<x_step: 改行前の最も深いyを求める。y_deep(=2,3)-> 3
+1. if dict[#n][0]>x_step: dict[n][1]:最も浅い yを求める。y_sallow(2,3) ->2
+1. if dict[#n][0]>x_step: dict[#n][1]=(y_deep+1)+(dict[#n]-y_shallow).i.e)+=(y_deep-y_shallow+1);dict[#n][0]-=x_step;
+1. 深さの計算: max_depthを覚えておく。
+1. for depth in max_depth:
+1. image_size... の計算で、各々の層の深さを計算する。
+1. 積算して,dict[#n][2]=depth_sum...
