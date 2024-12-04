@@ -49,17 +49,16 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 1. a7:
 
 ## 描き方：準備(開始の (x,y)座標？)：つなげといて、後で分割すればいい。
-1. regDone=[]；処理済み
-1. 最も早い len(a2)<1を探す。->  start_num 
-1. 繰り返しの始まり:regDone.append(#n)
-2. xx=ox+image_size[fn].x+mg dict[#n]=[ox,depth=0,oy]; connect[#n].a5=0;
+1. ゴールからたどる。
+1. 繰り返しの始まり
+2. xx=ox+image_size[fn].x+mg pos[#n]=[ox,depth=0,oy]
 1. len(a2)>1 ならば、tmp_goal.append(a2[1:])で保存しておく。
 1. 長さを計算する。xx+=image_size[fn].x+mg(for fn in fns)
 1. n=a3[0];if n>-1: 反復を繰り返す。--> goal_xx=xx
 1. * retrograde procedure *
 1. while(len(tmp_goal)); n=tmp_goal.pop()
-1. parent=connect[#n].a2;connect[#n].a5=connect[#parent].a5-1
-1. 繰り返し while (#n>-1)
+1. child=connect[#n].a3;pos[#n][1]=pos[#child][1]-1
+1. 繰り返し while (#n>-1)pos[#n][1]=pos[#child][1]-1
 1. 長さを計算する。xx+=image_size[fn].x+mg(for fn in fns)
 1. dict[#n]=dict[#parent][0]-xx
 1. l=connect[#n].a2:if l>1:tmp_goal.append(a2[1:]);elif l>0; #n=connect[#n];else #n=-1;
