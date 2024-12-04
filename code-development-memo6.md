@@ -32,6 +32,19 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 （高さ方向は調整 ok)
 
 ## 表示するイメージサイズを反映して、x座標の計算
+1. イメージの高さ、行間の指定にかんして、。
 1. 基本的には逐次処理。最初の smiles をx0から始める。当然、サイズがあるので、ix,iy=getImageSize(fn)で関数化
 1. x0 で図を描く。矢印の始点 ax=x0+ix+page.scale/10;触媒の大きさを計算
+
+## readDb.py の改修に関して
+1. connect <br>
+[a0,[a1],[a2],a3,a4,a5,a6,a[7]]
+1. a0: 開始の smiles
+1. a1: 対応する smiles #id
+1. a2: 親の番号：[],len(a2)<1 なら開始の反応
+1. a3: 子の番号：a3<0 なら終了=成果物
+1. a4: 成果物からさかのぼった反応数　（相対的なｘ座標として、ver1.0 では利用していた）
+1. a5: 相対的な y座標
+1. a6: 開始の場合にどれがstarting material かを決める(分子量・similarity)
+1. a7:
 
