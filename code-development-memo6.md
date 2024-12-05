@@ -48,26 +48,22 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 1. a6: 開始の場合にどれがstarting material かを決める(分子量・similarity)
 1. a7:
 
-## 描き方：準備(開始の (x,y)座標？)：つなげといて、後で分割すればいい。
+## 準備：どこに何を書くか
+1. 前処理で、object=[[type,pos,svg,size],,,]: dict={type,pos,dvt,size}
+1. type: (1:成果物、2:触媒）に分ける
+1. pos[]: 座標 type 1 だと[[x1,y1]]、type 2 だと[[x1,y1],[x2,y2]]: 
+1. svg[]: type 1 だと [fn], type 2 だと [fn1, fn2]で、収束合成だと[]なし
+1. size: [heigh,width]
+1. y1 のみで、折り返し後の座標問題は解決？
+1. #id: branch の時に座標を探すための hint
+1. objs[line]=[obj,,,,]
+1. branch[]# どこにつながるか。i.e.) line と #id が必要 <br>
+branch=[[line,id],]
+
+##　前準備作成の手順
 1. ゴールからたどる。
-1. 繰り返しの始まり
-2. xx=ox+image_size[fn].x+mg pos[#n]=[ox,depth=0,oy]
-1. len(a2)>1 ならば、tmp_goal.append(a2[1:])で保存しておく。
-1. 長さを計算する。xx+=image_size[fn].x+mg(for fn in fns)
-1. n=a3[0];if n>-1: 反復を繰り返す。--> goal_xx=xx
-1. * retrograde procedure *
-1. while(len(tmp_goal)); n=tmp_goal.pop()
-1. child=connect[#n].a3;pos[#n][1]=pos[#child][1]-1
-1. 繰り返し while (#n>-1)pos[#n][1]=pos[#child][1]-1
-1. 長さを計算する。xx+=image_size[fn].x+mg(for fn in fns)
-1. dict[#n]=dict[#parent][0]-xx
-1. l=connect[#n].a2:if l>1:tmp_goal.append(a2[1:]);elif l>0; #n=connect[#n];else #n=-1;
-1. * divide sequence as sequence lines *
-1. while x_step < xxx; x_step+=x_sep
-1. 繰り返し (for all)
-1. if dict[#n][0]<x_step: 改行前の最も深いyを求める。y_deep(=2,3)-> 3
-1. if dict[#n][0]>x_step: dict[n][1]:最も浅い yを求める。y_sallow(2,3) ->2
-1. if dict[#n][0]>x_step: dict[#n][1]=(y_deep+1)+(dict[#n]-y_shallow).i.e)+=(y_deep-y_shallow+1);dict[#n][0]-=x_step;
+1. tmp_goal=[n,line,tag]
+2.
 1. 深さの計算: max_depthを覚えておく。
 1. for depth in max_depth:
 1. image_size... の計算で、各々の層の深さを計算する。
