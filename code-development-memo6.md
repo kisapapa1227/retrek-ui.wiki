@@ -18,8 +18,17 @@
 ## pdf/pptx の refinement
 1. svg の余白を取る。
 2. 位置を、ざっくりとして box 計算でなく、pixel で合わせる。
-sv
-## svg の余白をなくすることに関して
+
+## pdf の座標系
+1. 左下が原点で　(0,0)-(210*mm,297*mm) 297*mm= 841.8.. pixel
+1. 図表の描画は drawing.renderScale=self.scale でサイズの変更が可能<br>
+1. 元のサイズが　page.scale=1 として、反応図を作成する。
+1. 描画時に、page.scale で改行位置の計算
+    1. 領域のマージンは固定　page.left=page.right, page.top=page.bottom --> 描画領域は (page.left / page.scale, page.button/page.scale)-((page.width-page.left *2)/page.scale, (page.height-page.top*2)/page.scale)
+    1. draw_x=page.left+x/page.scale, draw_y=page.top+y/page.scale
+    1.  pptx への変換は、中間座標を作らず、pdf にマップしてから、反転して、スケーリング
+
+# svg の余白をなくすることに関して
 1. html での動作確認では不十分で、svg2rlg がエラーで落ちる。<br>
 easy: < width='200 px' height='101 px' viewBox='0 51 200 101'>
 < width='200px' height='200px' viewBox='0 0 200 200'>
@@ -63,7 +72,8 @@ branch=[[line,id],]
 ##　前準備作成の手順
 1. ゴールからたどる。
 1. tmp_goal=[n,line,tag]
-2.
+2. item=objs[line][tag]
+1. 
 1. 深さの計算: max_depthを覚えておく。
 1. for depth in max_depth:
 1. image_size... の計算で、各々の層の深さを計算する。
