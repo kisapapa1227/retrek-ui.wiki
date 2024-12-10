@@ -5,7 +5,7 @@
 1. (proc.blade.php) 「データベースに追加する」は、探索が終わるまで、不可視
 1. (proc.blade.php) 「経過時間(+残り時間)を表示」
 
-### 以降は、readDb.py での pdf/pptx の描画に関するメモ
+# 以降は、readDb.py での pdf/pptx の描画に関するメモ
 
 ## smiles (文字 vs 画像）の切り替え
 1. table の表記の変更に関して
