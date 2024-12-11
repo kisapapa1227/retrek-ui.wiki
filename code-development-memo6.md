@@ -58,20 +58,20 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 1. a6: 開始の場合にどれがstarting material かを決める(分子量・similarity)
 1. a7:
 
-## page.scale に合わせて、実際の pdf での座標を計算する。object は、type=[1:反応物(=前の生成物）,2:触媒＋矢印]
-1. 前処理で、object=[[type,pos,svg,size],,,]: dict={type,pos,dvt,size}
+## 「反応物・生成物」、「矢印＋触媒」を座標と大きさを持った item が集まって、objectを作る。
+1. object=[[type,pos,svg,size],,,]: dict={type,pos,dvt,size}
 1. type: (1:反応物、2:触媒）に分ける
 1. pos[]: 座標 type 1 だと[[x1,y1]]、type 2 だと[[x1,y1],[x2,y2]]　（矢印の始点、終点）
-1. svg[]: type 1 だと [fn], type 2 だと [fn1, fn2]で、収束合成だと[]なし
+1. svg[]: type 1 だと [fn], type 2 だと [fn1,,,]で、収束合成の合流する側の生成物だと[]
 1. size: [heigh,width]
-1. 収束合成などの場合、line1=「始まり反応物、、、最終生成物」、line2=「次の始まりの反応物、、、収束合成の生成物」と line の概念で分ける。
-# objs[line]=[obj,,,,]
+1. 収束合成を含む場合、複数 line になる、line1=「始まり反応物、、、最終生成物」、line2=「次の始まりの反応物、、、収束合成の生成物」。
+# objs=[obj,,,,]
 
 ##　object 作成の手順
 1. ゴールからたどる。
-1. 収束合成=反応物が複数=反応が分岐する場合（コードでは2分岐にしか対応していない）、tmp_goal.append([n,line,tag])として分岐の開始点を保存する。
+1. 収束合成=反応物が複数=反応が分岐する場合（コードでは2分岐のみ想定）、tmp_goal.append([n,line,tag])として分岐の開始点を保存する。
 2. 現在の line が「始まりの反応物」に到達したら、分岐した反応が無いか調べる len(tmp_goal)>0
-#あれば、新しい object としてゴールからたどる。
+#あれば、新しい object を作り、ゴールからたどる。
 
 ## y 座標の計算
 1. objects[object1,,,] 
