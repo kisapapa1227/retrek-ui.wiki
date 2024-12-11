@@ -5,7 +5,7 @@
 1. (proc.blade.php) 「データベースに追加する」は、探索が終わるまで、不可視
 1. (proc.blade.php) 「経過時間(+残り時間)を表示」
 
-# 以降は、readDb.py での pdf/pptx の描画に関するメモ
+# 以降は、db.blade.php のデータベースの表記に関するメモ
 
 ## smiles (文字 vs 画像）の切り替え
 1. table の表記の変更に関して
@@ -17,9 +17,13 @@
 1. smiles images の作成
     1. pdf/pptx と共通処理：ajax /dbAction,id=pid,oper=thumbnail
 
+# 以降は、readDb.py での pdf/pptx の描画に関するメモ
+
 ## pdf/pptx の refinement
 1. svg の余白を取る。
 2. 位置を、ざっくりとして box 計算でなく、pixel で合わせる。
+
+# 以降は、readDb.py での pdf/pptx の描画に関するメモ
 
 ## pdf の座標系
 1. 左下が原点で　(0,0)-(210*mm,297*mm) 297*mm= 841.8.. pixel
