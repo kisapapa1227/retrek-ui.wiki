@@ -73,5 +73,5 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 
 ## y 座標の計算
 1. objects[object1,,,] 
-# 初めに、収束合成の y 座標を計算する。object1 と object2 が重なる部分の、object1の底辺とobject2の上辺の y座標を調べる。object2 を重ならないように下にずらす。
-# paga.scale を加味して、ページからはみ出す位置の前後(reg1,reg2)で、reg1 の底辺とreg2の上辺を調べる。reg2 を重ならないように右下にずらす（line feed)
+   1. 初めに、収束合成の y 座標を計算する。object1 と object2 が重なる部分の、object1の底辺とobject2の上辺の y座標を調べる。object2 を重ならないように下にずらす。
+   1. paga.scale を加味して、ページからはみ出す位置の前後(reg1,reg2)で、reg1 の底辺とreg2の上辺を調べる。reg2 を重ならないように右下にずらす（line feed)
