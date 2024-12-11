@@ -23,8 +23,6 @@
 1. svg の余白を取る。
 2. 位置を、ざっくりとして box 計算でなく、pixel で合わせる。
 
-# 以降は、readDb.py での pdf/pptx の描画に関するメモ
-
 ## pdf の座標系
 1. 左下が原点で　(0,0)-(210*mm,297*mm) 297*mm= 841.8.. pixel
 1. 図表の描画は drawing.renderScale=self.scale でサイズの変更
