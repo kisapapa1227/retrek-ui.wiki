@@ -46,7 +46,7 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 高さは identify で 画像サイズ(ix,iy)を取得して、矢印は self.scale\*0.5、 触媒は self.scale\*0.55、 成果物は self.scale\*0.5-iy/2.0\*drawing.renderScaleで調整
 （高さ方向は調整 ok)
 
-## データベースに保存ずみに、描画情報に関して
+## データベースから読み込んだ描画情報に関して
 1. connect <br>　# 反応のつながりの記述
 [a0,[a1],[a2],a3,a4,a5,a6,[a7]]
 1. a0: 開始の smiles
@@ -58,24 +58,22 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 1. a6: 開始の場合にどれがstarting material かを決める(分子量・similarity)
 1. a7:
 
-## 準備：どこに何を書くか
+## page.scale に合わせて、実際の pdf での座標を計算する。object は、type=[1:反応物(=前の生成物）,2:触媒＋矢印]
 1. 前処理で、object=[[type,pos,svg,size],,,]: dict={type,pos,dvt,size}
-1. type: (1:成果物、2:触媒）に分ける
-1. pos[]: 座標 type 1 だと[[x1,y1]]、type 2 だと[[x1,y1],[x2,y2]]: 
+1. type: (1:反応物、2:触媒）に分ける
+1. pos[]: 座標 type 1 だと[[x1,y1]]、type 2 だと[[x1,y1],[x2,y2]]　（矢印の始点、終点）
 1. svg[]: type 1 だと [fn], type 2 だと [fn1, fn2]で、収束合成だと[]なし
 1. size: [heigh,width]
-1. y1 のみで、折り返し後の座標問題は解決？
-1. #id: branch の時に座標を探すための hint
-1. objs[line]=[obj,,,,]
-1. branch[]# どこにつながるか。i.e.) line と #id が必要 <br>
-branch=[[line,id],]
+1. 収束合成などの場合、line1=「始まり反応物、、、最終生成物」、line2=「次の始まりの反応物、、、収束合成の生成物」と line の概念で分ける。
+# objs[line]=[obj,,,,]
 
-##　前準備作成の手順
+##　object 作成の手順
 1. ゴールからたどる。
-1. tmp_goal=[n,line,tag]
-2. item=objs[line][tag]
-1. 
-1. 深さの計算: max_depthを覚えておく。
-1. for depth in max_depth:
-1. image_size... の計算で、各々の層の深さを計算する。
-1. 積算して,dict[#n][2]=depth_sum...
+1. 収束合成=反応物が複数=反応が分岐する場合（コードでは2分岐にしか対応していない）、tmp_goal.append([n,line,tag])として分岐の開始点を保存する。
+2. 現在の line が「始まりの反応物」に到達したら、分岐した反応が無いか調べる len(tmp_goal)>0
+#あれば、新しい object としてゴールからたどる。
+
+## y 座標の計算
+1. objects[object1,,,] 
+# 初めに、収束合成の y 座標を計算する。object1 と object2 が重なる部分の、object1の底辺とobject2の上辺の y座標を調べる。object2 を重ならないように下にずらす。
+# paga.scale を加味して、ページからはみ出す位置の前後(reg1,reg2)で、reg1 の底辺とreg2の上辺を調べる。reg2 を重ならないように右下にずらす（line feed)
