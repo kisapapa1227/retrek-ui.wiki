@@ -27,14 +27,14 @@
 
 ## pdf の座標系
 1. 左下が原点で　(0,0)-(210*mm,297*mm) 297*mm= 841.8.. pixel
-1. 図表の描画は drawing.renderScale=self.scale でサイズの変更が可能<br>
+1. 図表の描画は drawing.renderScale=self.scale でサイズの変更
 1. 元のサイズが　page.scale=1 として、反応図を作成する。
-1. 描画時に、page.scale で改行位置の計算
+1. 描画時に、page.scale 大きさ変更、描画領域は拡大、改行位置の計算
     1. 領域のマージンは固定　page.left=page.right, page.top=page.bottom --> 描画領域は (page.left / page.scale, page.button/page.scale)-((page.width-page.left *2)/page.scale, (page.height-page.top*2)/page.scale)
     1. draw_x=page.left+x/page.scale, draw_y=page.top+y/page.scale
-    1.  pptx への変換は、中間座標を作らず、pdf にマップしてから、反転して、スケーリング
+    1.  pptx への変換は、中間座標を作らず、pdf の座標を上下反転して、スケーリング
 
-# svg の余白をなくすることに関して
+## svg の余白をなくすることに関して
 1. html での動作確認では不十分で、svg2rlg がエラーで落ちる。<br>
 easy: < width='200 px' height='101 px' viewBox='0 51 200 101'>
 < width='200px' height='200px' viewBox='0 0 200 200'>
@@ -46,13 +46,8 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 高さは identify で 画像サイズ(ix,iy)を取得して、矢印は self.scale\*0.5、 触媒は self.scale\*0.55、 成果物は self.scale\*0.5-iy/2.0\*drawing.renderScaleで調整
 （高さ方向は調整 ok)
 
-## 表示するイメージサイズを反映して、x座標の計算
-1. イメージの高さ、行間の指定にかんして、。
-1. 基本的には逐次処理。最初の smiles をx0から始める。当然、サイズがあるので、ix,iy=getImageSize(fn)で関数化
-1. x0 で図を描く。矢印の始点 ax=x0+ix+page.scale/10;触媒の大きさを計算
-
-## readDb.py の改修に関して
-1. connect <br>
+## データベースに保存ずみに、描画情報に関して
+1. connect <br>　# 反応のつながりの記述
 [a0,[a1],[a2],a3,a4,a5,a6,[a7]]
 1. a0: 開始の smiles
 1. a1: 対応する smiles #id
