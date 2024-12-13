@@ -14,3 +14,4 @@
    1.　直線コマンドは、M L H V (moveto, lineto, lolizontal, vertical) Z closepath
    1. ベジェ曲線は、C, s. q, T 
    1. 円弧は、A 
+　 1. 結局、ベジェの解釈はせず、全描画座標の最大最小にマージンをつけて解決
