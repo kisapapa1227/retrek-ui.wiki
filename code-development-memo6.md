@@ -48,7 +48,7 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 1. connect <br>　# 反応のつながりの記述
 [a0,[a1],[a2],a3,a4,a5,a6,[a7]]
 1. a0: 開始の smiles
-1. a1: 対応する smiles #id
+1. a1: 生成物 #id i.e.)smiles[n][#id]
 1. a2: 親の番号：[],len(a2)<1 なら開始の反応
 1. a3: 子の番号：a3<0 なら終了=成果物
 1. a4: 成果物からさかのぼった反応数　（相対的なｘ座標として、ver1.0 では利用していた）
