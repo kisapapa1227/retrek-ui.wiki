@@ -51,12 +51,12 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 1. a1: 生成物 #id i.e.)smiles[n][#id]
 1. a2: 親の番号：[],len(a2)<1 なら開始の反応
 1. a3: 子の番号：a3<0 なら終了=成果物
-1. a4: 成果物からさかのぼった反応数　（相対的なｘ座標として、ver1.0 では利用していた）
-1. a5: 相対的な y座標
+1. a4: 成果物からさかのぼった反応数=相対的なｘ座標 (ver1.0 では利用していたが不要）
+1. a5: 相対的な y座標 (ver1.0 では利用していたが不要）
 1. a6: 開始の場合にどれがstarting material かを決める(分子量・similarity)
 1. a7:
 
-## 「反応物・生成物」、「矢印＋触媒」を座標と大きさを持った item が集まって、objectを作る。
+## 改定「反応物・生成物」、「矢印＋触媒」を item として、一連の反応 object (=line) を作る。
 1. object=[[type,pos,svg,size],,,]: dict={type,pos,dvt,size}
 1. type: (1:反応物、2:触媒）に分ける
 1. pos[]: 座標 type 1 だと[[x1,y1]]、type 2 だと[[x1,y1],[x2,y2]]　（矢印の始点、終点）
@@ -67,7 +67,7 @@ ret=subprocess.run(['identify',gn],capture_output=True,text=True).stdoutで画�
 
 ##　object 作成の手順
 1. ゴールからたどる。
-1. 収束合成=反応物が複数=反応が分岐する場合（コードでは2分岐のみ想定）、tmp_goal.append([n,line,tag])として分岐の開始点を保存する。
+1. 収束合成=反応物が複数=反応が分岐する場合（コードでは、一か所では2分岐のみ想定）、tmp_goal.append([n,line,tag])として分岐の開始点を保存する。
 2. 現在の line が「始まりの反応物」に到達したら、分岐した反応が無いか調べる len(tmp_goal)>0
 #あれば、新しい object を作り、ゴールからたどる。
 
