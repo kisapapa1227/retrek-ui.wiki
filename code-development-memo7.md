@@ -11,7 +11,18 @@
 1. svg の余白に関して
    1. 線画では上手くいくが、文字 H2O とかで失敗する！枠のみでなく描画コマンドの解釈が必要
    1. viewBox で領域を取る
-   1.　直線コマンドは、M L H V (moveto, lineto, lolizontal, vertical) Z closepath
+   1. 直線コマンドは、M L H V (moveto, lineto, lolizontal, vertical) Z closepath
    1. ベジェ曲線は、C, s. q, T 
    1. 円弧は、A 
 　 1. 結局、ベジェの解釈はせず、全描画座標の最大最小にマージンをつけて解決
+   1. それぞれの引数(座標)の最大最小で描画領域を判断。
+
+## ダウンロードの実装に関して
+
+1. ajax でやると、python3 readDb.by ... が落ちる。
+1. pdf の移り変わりに関しては、
+    1. ファイルがあれば表示、なければ、待機画面を表示して、作成、自動で戻る。
+1. RetRekInfo.txt は、そのままで問題がない。
+1. pdf/ppt の作成に関しては
+    1. 待機画面を表示して作成で、自動ダウンロード
+
