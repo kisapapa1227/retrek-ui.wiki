@@ -62,9 +62,9 @@
     1. 待機画面を表示して作成で、自動ダウンロード <-- modal 化しないで、メッセージ枠に表示する。
 
 ## pdf/pptx を作成する場合
-1. pdf の表示に関して、ajax でファイルの存在確認を行い、あれば、表示、なければ、作成
+1. ajax でファイルの存在確認を行い、あれば、表示、なければ、作成
 1. db.blade.php に、隠れ form (syncPdf)で必要情報の受け渡し、route('syncPdf')に飛ばす。
-1. route/web.php に syncPdfを登録、ReteekContoroller に関数 syncPdf を準備
+1. route/web.php に syncPdfを登録、RetrekContoroller に関数 syncPdf を準備
     1. exe.py の起動と同じ手順で、readDb.py を呼び出す。
     1. 起動確認後に、prm[modal]=yesで、db.blade.php に戻る。
 1. db.blade.php で、if prm[nodal]==yes なら
