@@ -71,3 +71,14 @@
     1. 作成中の伝言を入れる。
     1. readDb.py が readDb{#id}{oper}.log に作業状態を入れる。
     1. setTimeout で、log が end になるかを確認する。end がでれば表示する。!手間を考えると、public/image/report にまとめた方が楽では？
+
+## bd.blade.php から RetrekController.php の呼び出しの確認
+1. readDb.py が短時間で済むもの(db, drop, thumbnail)は、forDownload で ajax で php/readDb.py は同期のプロセスで処理。
+1. readDb.py が数秒以上の物は、syncPdf/POST で、php/readDb.py の非同期プロセスで処理。
+    1. db.blade.php には、prm[modal]=yes で、処理情報付きで戻る。
+    1. 処理状態は setTimeout()の、$ajax で　readDb{id}normal.log を呼び出し判断する。
+    1. 終了判定後は、表示（未解決？）か自動ダウンロードを行う。
+1. showPdf (同期処理に関して）
+    1. radiobutton 連動：file があれば何もしない。
+    1. pdf ダウンロード
+    1. pptx ダウンロード
