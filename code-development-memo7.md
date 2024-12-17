@@ -24,7 +24,7 @@
     1. ファイルがあれば表示、なければ、待機画面を表示して、作成、自動で戻る。
 1. RetRekInfo.txt は、そのままで問題がない。
 1. pdf/ppt の作成に関しては
-    1. 待機画面を表示して作成で、自動ダウンロード
+    1. 待機画面を表示して作成で、自動ダウンロード <-- modal 化しないで、メッセージ枠に表示する。
 
 ## pdf/pptx を作成する場合
 1. pdf の表示に関して、ajax でファイルの存在確認を行い、あれば、表示、なければ、作成
@@ -32,4 +32,42 @@
 1. route/web.php に syncPdfを登録、ReteekContoroller に関数 syncPdf を準備
     1. exe.py の起動と同じ手順で、readDb.py を呼び出す。
     1. 起動確認後に、prm[modal]=yesで、db.blade.php に戻る。
-1. db.blade.php で、if prm[nodal]==yes なら 
+1. db.blade.php で、if prm[nodal]==yes なら
+    1. 作成中のめっさeport (in readDb.py) のカバー頁に関して (12/11/2024）
+
+## 反応経路の概略図
+
+1. 制御配列が
+   1. branch \\[[7], [6], [5, 4, 3, 2, 1, 0]\\] <- 反応の塊、obj#0, obj#1, obj#2
+   1. pos {1: [0, 1], 2: [4.4, 1], 0: [0.0, 2]}　<- obj#n を置く座標　\[x,y\]
+   2. proc {2: [0, 2], 3: [1, 2]} <- route#1 を構成する反応の塊
+1. 座標の指定
+   1. ああ
+1. svg の余白に関して
+   1. 線画では上手くいくが、文字 H2O とかで失敗する！枠のみでなく描画コマンドの解釈が必要
+   1. viewBox で領域を取る
+   1. 直線コマンドは、M L H V (moveto, lineto, lolizontal, vertical) Z closepath
+   1. ベジェ曲線は、C, s. q, T 
+   1. 円弧は、A 
+　 1. 結局、ベジェの解釈はせず、全描画座標の最大最小にマージンをつけて解決
+   1. それぞれの引数(座標)の最大最小で描画領域を判断。
+
+## ダウンロードの実装に関して
+
+1. ajax でやると、python3 readDb.by ... が落ちる。
+1. pdf の移り変わりに関しては、
+    1. ファイルがあれば表示、なければ、作成、自動で戻る。
+1. RetRekInfo.txt は、そのままで問題がない。
+1. pdf/ppt の作成に関しては
+    1. 待機画面を表示して作成で、自動ダウンロード <-- modal 化しないで、メッセージ枠に表示する。
+
+## pdf/pptx を作成する場合
+1. pdf の表示に関して、ajax でファイルの存在確認を行い、あれば、表示、なければ、作成
+1. db.blade.php に、隠れ form (syncPdf)で必要情報の受け渡し、route('syncPdf')に飛ばす。
+1. route/web.php に syncPdfを登録、ReteekContoroller に関数 syncPdf を準備
+    1. exe.py の起動と同じ手順で、readDb.py を呼び出す。
+    1. 起動確認後に、prm[modal]=yesで、db.blade.php に戻る。
+1. db.blade.php で、if prm[nodal]==yes なら
+    1. 作成中の伝言を入れる。
+    1. readDb.py が readDb{#id}{oper}.log に作業状態を入れる。
+    1. setTimeout で、log が end になるかを確認する。end がでれば表示する。!手間を考えると、public/image/report にまとめた方が楽では？
