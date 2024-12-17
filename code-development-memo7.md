@@ -74,11 +74,12 @@
 
 ## bd.blade.php から RetrekController.php の呼び出しの確認
 1. readDb.py が短時間で済むもの(db, drop, thumbnail)は、forDownload で ajax で php/readDb.py は同期のプロセスで処理。
-1. readDb.py が数秒以上の物は、syncPdf/POST で、php/readDb.py の非同期プロセスで処理。
+1. readDb.py が数秒以上の物は、showPdf/syncPdf/POST で、php/readDb.py の非同期プロセスで処理。
     1. db.blade.php には、prm[modal]=yes で、処理情報付きで戻る。
     1. 処理状態は setTimeout()の、$ajax で　readDb{id}normal.log を呼び出し判断する。
     1. 終了判定後は、表示（未解決？）か自動ダウンロードを行う。
 1. showPdf (同期処理に関して）
-    1. radiobutton 連動：file があれば何もしない。
-    1. pdf ダウンロード
-    1. pptx ダウンロード
+    1. radiobutton 連動：file があれば何もしない。戻りは、modal=yes, 
+    1. pdf ダウンロード、modal=yes, url=pdf, filename=fiename
+    1. pptx ダウンロード、modal=yes, url=pptx, filename=filename
+1. が必要。
