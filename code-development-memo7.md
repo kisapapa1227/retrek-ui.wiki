@@ -83,3 +83,14 @@
     1. pdf ダウンロード、modal=yes, url=pdf, filename=fiename
     1. pptx ダウンロード、modal=yes, url=pptx, filename=filename
 1. が必要。
+
+## bd.blade.php で、ボタンの推移で、pdf を表示する部分の操作性改善
+1. 左端のボタンを押した場合は、テーブルを閉じて、pdf を表示する。
+     1. myDetails.open=false
+     1.
+     1.
+     1.
+     1.
+
+## 出来れば、対応
+1. pdf の表示、スクロールして上にする。
