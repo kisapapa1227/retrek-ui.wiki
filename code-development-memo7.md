@@ -9,7 +9,7 @@
 1. 座標の指定
    1. ああ
 1. svg の余白に関して
-   1. 線画では上手くいくが、文字 H2O とかで失敗する！枠のみでなく描画コマンドの解釈が必要
+   1. 文字 H2O とかで失敗する！枠のみでなく描画コマンドの解釈が必要
    1. viewBox で領域を取る
    1. 直線コマンドは、M L H V (moveto, lineto, lolizontal, vertical) Z closepath
    1. ベジェ曲線は、C, s. q, T 
@@ -19,8 +19,8 @@
 
 ## ダウンロードの実装に関して
 
-1. ajax でやると、python3 readDb.by ... が落ちる。
-1. pdf の移り変わりに関しては、
+1. ajax でやると、python3 readDb.by ... が落ちる(秒で終わらない物)。
+1. 確認用の pdf に関しては、
     1. ファイルがあれば表示、なければ、待機画面を表示して、作成、自動で戻る。
 1. RetRekInfo.txt は、そのままで問題がない。
 1. pdf/ppt の作成に関しては
@@ -41,8 +41,6 @@
    1. branch \\[[7], [6], [5, 4, 3, 2, 1, 0]\\] <- 反応の塊、obj#0, obj#1, obj#2
    1. pos {1: [0, 1], 2: [4.4, 1], 0: [0.0, 2]}　<- obj#n を置く座標　\[x,y\]
    2. proc {2: [0, 2], 3: [1, 2]} <- route#1 を構成する反応の塊
-1. 座標の指定
-   1. ああ
 1. svg の余白に関して
    1. 線画では上手くいくが、文字 H2O とかで失敗する！枠のみでなく描画コマンドの解釈が必要
    1. viewBox で領域を取る
@@ -71,13 +69,15 @@
     1. 作成中の伝言を入れる。
     1. readDb.py が readDb{#id}{oper}.log に作業状態を入れる。
     1. setTimeout で、log が end になるかを確認する。end がでれば表示する。!手間を考えると、public/image/report にまとめた方が楽では？
+1. 流れの確認
+    1. db.blade.php : onclick=proc() -> showPdf(btn,'pdf',filenameForDownload)
 
 ## bd.blade.php から RetrekController.php の呼び出しの確認
 1. readDb.py が短時間で済むもの(db, drop, thumbnail)は、forDownload で ajax で php/readDb.py は同期のプロセスで処理。
 1. readDb.py が数秒以上の物は、showPdf/syncPdf/POST で、php/readDb.py の非同期プロセスで処理。
     1. db.blade.php には、prm[modal]=yes で、処理情報付きで戻る。
-    1. 処理状態は setTimeout()の、$ajax で　readDb{id}normal.log を呼び出し判断する。
-    1. 終了判定後は、表示（未解決？）か自動ダウンロードを行う。
+    1. readDb.py の進捗状態は setTimeout()の、$ajax で　readDb{id}normal.log を読んで判断する。
+    1. 終了判定後は、表示か自動ダウンロードを行う。
 1. showPdf (同期処理に関して）
     1. radiobutton 連動：file があれば何もしない。戻りは、modal=yes, 
     1. pdf ダウンロード、modal=yes, url=pdf, filename=fiename
