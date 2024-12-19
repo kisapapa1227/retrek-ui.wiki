@@ -29,11 +29,11 @@
 ## pdf/pptx を作成する場合
 1. pdf の表示に関して、ajax でファイルの存在確認を行い、あれば、表示、なければ、作成
 1. db.blade.php に、隠れ form (syncPdf)で必要情報の受け渡し、route('syncPdf')に飛ばす。
-1. route/web.php に syncPdfを登録、ReteekContoroller に関数 syncPdf を準備
+1. route/web.php に syncPdfを登録、RetrekContoroller に関数 syncPdf を準備
     1. exe.py の起動と同じ手順で、readDb.py を呼び出す。
     1. 起動確認後に、prm[modal]=yesで、db.blade.php に戻る。
 1. db.blade.php で、if prm[nodal]==yes なら
-    1. 作成中のめっさeport (in readDb.py) のカバー頁に関して (12/11/2024）
+    1. 作成中のreport (in readDb.py) のカバー頁に関して (12/11/2024）
 
 ## 反応経路の概略図
 
@@ -86,9 +86,7 @@
 
 ## bd.blade.php で、ボタンの推移で、pdf を表示する部分の操作性改善
 1. 左端のボタンを押した場合は、テーブルを閉じて、pdf を表示する。
-     1. myDetails.open=false
-     1.
-     1.
+     1. details が開かれた、details.open=true の瞬間ではテーブルがマップされておらず、飛び先が未定義。0.5秒待ってからクリックされている場所の一つ前に飛ぶ。
      1.
      1.
 
