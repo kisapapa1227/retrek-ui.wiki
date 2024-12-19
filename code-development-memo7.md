@@ -79,16 +79,17 @@
     1. readDb.py の進捗状態は setTimeout()の、$ajax で　readDb{id}normal.log を読んで判断する。
     1. 終了判定後は、表示か自動ダウンロードを行う。
 1. showPdf (同期処理に関して）
-    1. radiobutton 連動：file があれば何もしない。戻りは、modal=yes, 
+    1. radiobutton 連動：file があれば何もしない。戻りは、modal=yes, filename={substance} at pid#{id}
     1. pdf ダウンロード、modal=yes, url=pdf, filename=fiename
     1. pptx ダウンロード、modal=yes, url=pptx, filename=filename
-1. が必要。
+    1. 上の区別は filename.split[1]=pdf/pptx/else で判断する。 
 
 ## bd.blade.php で、ボタンの推移で、pdf を表示する部分の操作性改善
 1. 左端のボタンを押した場合は、テーブルを閉じて、pdf を表示する。
      1. details が開かれた、details.open=true の瞬間ではテーブルがマップされておらず、飛び先が未定義。0.5秒待ってからクリックされている場所の一つ前に飛ぶ。
-     1.
-     1.
+     1. 上の処理は、pdf を表示するだけの場合には行わない！ NonClosingPdf の場合には、1) pdf へ飛ぶ？飛ばない、のどちらかにするか？
+     1. 上で、飛ぶ場合は、href=#forPDF で、その後は移動しない。
+     1. 飛ばない場合は、移動自体しない。
 
 ## 出来れば、対応
 1. pdf の表示、スクロールして上にする。
