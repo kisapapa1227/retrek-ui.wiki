@@ -16,3 +16,13 @@
 1. 飛び先は？(retr
      1. 同じ form なら、当然、exepy になるが、fromCSV で text ファイルを読み込んで、value で引き渡せる。
      1. RetrekController.php から、python3 の exe.py に渡しているが、、、
+
+## 手順の草案
+1. user.blade.php から、引数を持って、RetreckController.php へ
+1. RetreckController.php で必要数のスクリプトと実行回数を渡し、multiProc.blade.php へ持って飛ぶ。
+2. multiProck.blade.php で何番目を実行するかをもって、RetreckControleler.php へ飛ぶ。
+1. RetreckController.php で、非同期 process でスクリプトを実行して、multiProc.blade.php へ飛ぶ。
+1. multiProc.blade.php で、進捗を実行して、終わったら、RetreckController.php へ、終了フラグで飛ぶ。
+1. RetreckController.php で、データベースへ登録して、終わりでなければ、上に戻る。
+1. user.blade.php へ飛ぶか、multiProc.blade.php で実行レビューを出して、戻り待ちにする。
+1. データベースへ飛ぶか、Retrek.. usr.blade.php へ飛ぶ。
