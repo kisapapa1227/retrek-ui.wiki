@@ -21,12 +21,12 @@
 1. user.blade.php にひな型を作らせる。
 1. user.blade.php から、引数を持って、RetreckController.php へ
 1. RetreckController.php で必要数のスクリプトを作成し、実行回数と制御情報を持って、multiProc.blade.php へ持って飛ぶ。
-    1. 処理用に public multiProc を作成する。if (!array_key_exists('max_loop',$request->input()) ならば、初回
-    1. return view('multiProc',['smiles' => $smiles,'route_num'.., 'substance'.., uid'.., 'loop'..,'max_loop'..]);でどうでしょうか？
-    1. smiles は、どこから拾うのか？csv を使いまわしで、関数化して、$smiles=$get($csv,$loop,"smiles) とするか、async#n.sh をばらして拾うか？ 
-2. multiProck.blade.php で何番目を実行するかをもって、RetreckControleler.php へ飛ぶ。
-1. RetreckController.php で、非同期 process でスクリプトを実行して、multiProc.blade.php へ飛ぶ。
-1. multiProc.blade.php で、進捗を実行して、終わったら、RetreckController.php へ、終了フラグで飛ぶ。
+    1. 処理用に public multiProc を作成する。if (!array_key_exists('max_loop',$request->input()) ならば、スクリプトを作り、一個目を起動
+    1. return view('multiProc',['smiles' => $smiles,'route_num'.., 'substance'.., uid'.., 'loop'..,'max_loop'..]);
+    1. smiles は、どこから拾うのか？csv を使いまわしで、関数化して、$smiles=$get($csv,$loop,"smiles) とする~~か、async#n.sh をばらして拾うか？ ~~
+1. multiProc.blade.php で、進捗を表示して、終わったら、データベースに登録して、RetreckController.php へ飛ぶ。
+    1. データベースの自動での on click を作る。
+    1. (ここからが来年) 戻るための隠れ form を作り、計算が終了で button.click で戻る。
 1. RetreckController.php で、データベースへ登録して、終わりでなければ、上に戻る。
 1. user.blade.php へ飛ぶか、multiProc.blade.php で実行レビューを出して、戻り待ちにする。
 1. データベースへ飛ぶか、Retrek.. usr.blade.php へ飛ぶ。
