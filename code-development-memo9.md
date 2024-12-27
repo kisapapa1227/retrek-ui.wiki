@@ -21,7 +21,9 @@
 1. user.blade.php にひな型を作らせる。
 1. user.blade.php から、引数を持って、RetreckController.php へ
 1. RetreckController.php で必要数のスクリプトを作成し、実行回数と制御情報を持って、multiProc.blade.php へ持って飛ぶ。
-    1. 処理用に public multiProc を作成する。
+    1. 処理用に public multiProc を作成する。if (!array_key_exists('max_loop',$request->input()) ならば、初回
+    1. return view('multiProc',['smiles' => $smiles,'route_num'.., 'substance'.., uid'.., 'loop'..,'max_loop'..]);でどうでしょうか？
+    1. smiles は、どこから拾うのか？csv を使いまわしで、関数化して、$smiles=$get($csv,$loop,"smiles) とするか、async#n.sh をばらして拾うか？ 
 2. multiProck.blade.php で何番目を実行するかをもって、RetreckControleler.php へ飛ぶ。
 1. RetreckController.php で、非同期 process でスクリプトを実行して、multiProc.blade.php へ飛ぶ。
 1. multiProc.blade.php で、進捗を実行して、終わったら、RetreckController.php へ、終了フラグで飛ぶ。
