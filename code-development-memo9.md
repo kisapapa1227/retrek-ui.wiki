@@ -18,7 +18,7 @@
      1. RetrekController.php から、python3 の exe.py に渡しているが、、、
 
 ## 手順の草案
-1. user.blade.php にひな型を作らせる。(ok) : <button type="button" ..>を入れないと、<form> 内のボタンは submit されるので注意
+1. user.blade.php にひな型を作らせる。(ok) : <button type="button" ..>を入れないと、\<form\> 内のボタンは submit されるので注意
 1. user.blade.php から、引数を持って、RetreckController.php へ(ok)
 1. RetreckController.php で必要数のスクリプトを作成し、実行回数と制御情報を持って、multiProc.blade.php へ持って飛ぶ。(ok)
     1. 処理用に public multiProc を作成する。if (!array_key_exists('max_loop',$request->input()) ならば、スクリプトを作り、一個目を起動
