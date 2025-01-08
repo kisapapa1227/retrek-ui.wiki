@@ -8,12 +8,13 @@
 1. 自動でデータベースにも登録
 1. 一括したサマリーファイルを作成
 1. 途中で、処理を中断することも検討
+1. データベースに枝番後を付けて分けよう。 i.e) sList.db -> sList00.db
 
 ## 技術論として
 1. user.blade.php file から読み出す
      1. フォーマットは「DAINSORB-T-7,c1cc(OCCCCCCCC)cc(O)c1-N2N=c(cccc3)c3=N2,100,[5,0.5,2,2,2,1],['','50','','','10','0'],」
      1. (in user.blade.php) name=cui, value=3
-1. 飛び先は？(retr
+1. 飛び先は？
      1. 同じ form なら、当然、exepy になるが、fromCSV で text ファイルを読み込んで、value で引き渡せる。
      1. RetrekController.php から、python3 の exe.py に渡しているが、、、
 
@@ -22,11 +23,11 @@
 1. user.blade.php から、引数を持って、RetreckController.php へ(ok)
 1. RetreckController.php で必要数のスクリプトを作成し、実行回数と制御情報を持って、multiProc.blade.php へ持って飛ぶ。(ok)
     1. 処理用に public multiProc を作成する。if (!array_key_exists('max_loop',$request->input()) ならば、スクリプトを作り、一個目を起動
-    1. return view('multiProc',['smiles' => $smiles,'route_num'.., 'substance'.., uid'.., 'loop'..,'max_loop'..]);
-    1. smiles は、どこから拾うのか？csv を使いまわしで、関数化して、$smiles=$get($csv,$loop,"smiles) とする~~か、async#n.sh をばらして拾うか？ ~~
+    1. return view('multiProc',['smiles' => $p1, 'route_num' => $p2,'substance' => $p12, 'uid' => $uid,'max_loop' => $max_loop, 'loop' => $loop, 'fromCSV'=>$csv, 'userId'=> $userId]);(ok)進捗表示画面へ飛ぶ。
+    1. csv を使いまわし、関数化して、list($p1, $p2, $p3, $p4, $p5, $p6, $p7, $p8, $p9, $p11, $p12)=getPrms($l);として、必要な引数を抽出。 ~~か、async#n.sh をばらして拾うか？ ~~
 1. multiProc.blade.php で、進捗を表示して、終わったら、データベースに登録して、RetreckController.php へ飛ぶ。
-    1. データベースの自動での on click を作る。<- (anytime)
-    1. (ここからが来年) 戻るための隠れ form を作り、計算が終了で button.click で戻る。
+    1. データベースの自動登録用の on click を作る。<- (anytime)
+    1. 戻るための隠れ form を作り、計算が終了で button.click で戻る。
     1. return view('multiProc', ['smiles' => $p1, 'route_num' => $p2,'substance' => $p12, 'uid' => $uid,'max_loop' => $max_loop, 'loop' => $loop, 'fromCSV'=>$csv, 'userId'=> $userId]);
     1. public function multiProc(Request $request){
 public function multiProc(Request $request){
