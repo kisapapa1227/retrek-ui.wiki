@@ -5,9 +5,10 @@
 
 ## 構想
 1. file から読み出して処理をする。
-1. 自動でデータベースにも登録
+1. 自動でデータベースにも登録 (now)
 1. 一括したサマリーファイルを作成
-1. 途中で、処理を中断することも検討
+1. 途中で、処理を中断することも検討(done)
+1. drop が動かん。非同期処理に変更。(done)
 1. データベースに枝番後を付けて分けよう。 i.e) sList.db -> sList00.db
 
 ## 技術論として
@@ -29,16 +30,6 @@
     1. データベースの自動登録用の on click を作る。<- (anytime)
     1. 戻るための隠れ form を作り、計算が終了で button.click で戻る。
     1. return view('multiProc', ['smiles' => $p1, 'route_num' => $p2,'substance' => $p12, 'uid' => $uid,'max_loop' => $max_loop, 'loop' => $loop, 'fromCSV'=>$csv, 'userId'=> $userId]);
-    1. public function multiProc(Request $request){
-public function multiProc(Request $request){
-$csv = $request->input('fromCSV');
-        $max_loop = $request->input('max_loop');
-        $loop = $request->input('loop')+1;
-        $uid = $request->input('uid');
-        $serId = $request->input('user_id');
-multiProc:47L
-終了して、button.click から
-
 1. RetreckController.php で、データベースへ登録して、終わりでなければ、上に戻る。
 1. user.blade.php へ飛ぶか、multiProc.blade.php で実行レビューを出して、戻り待ちにする。
 1. データベースへ飛ぶか、Retrek.. usr.blade.php へ飛ぶ。
