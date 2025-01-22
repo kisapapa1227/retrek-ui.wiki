@@ -33,3 +33,10 @@
 1. RetreckController.php で、データベースへ登録して、終わりでなければ、上に戻る。
 1. user.blade.php へ飛ぶか、multiProc.blade.php で実行レビューを出して、戻り待ちにする。
 1. データベースへ飛ぶか、Retrek.. usr.blade.php へ飛ぶ。
+
+## 不具合修正
+1. multiProc.blade.php で、探索終了後に、onclick で ajax の addDB()を呼び出すと、二回探索した結果がレコードになる。
+    1. データーベースへの保存を、multiProc.blade.php からの button_b.onclick ではなく、multiProc.click()で POSTで、RetRekController.php に戻った、multiProc ないの同期処理にしたらよいのでは？
+    1. in RetRekController.php -> multiProc では、max_loop が定義されているならば、処理が終わってから、飛んできたので、addDb.py を呼び出す。
+this->addDb(Reuest $request) ugly だけど、$request を作るのが面倒だから localAddDb($uid)でお茶を濁そう。
+
