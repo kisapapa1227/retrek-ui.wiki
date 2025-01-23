@@ -34,7 +34,8 @@
 1. user.blade.php へ飛ぶか、multiProc.blade.php で実行レビューを出して、戻り待ちにする。<-- 検討：とりあえず user 画面へ移動で実装
 
 ## 不具合修正
-1. multiProc.blade.php で、探索終了後に、onclick で ajax の addDB()を呼び出すと、二回探索した結果が重複レコードになる。
-    1. データーベースへの保存を、multiProc.blade.php -> ajax: RereckController.php->addDBではなく、multiProc.click()で POSTで、RetRekController.php-> multiProc->this.myAddDb() とシーケンスな同期処理にしたらよいのでは？
-    1. in RetRekController.php -> multiProc では、max_loop が定義されているならば、処理が終わってから、飛んできたので、addDb.py を呼び出す。
-this->myAddDb($uid,$loop)。本当は、通常は "async.sh"、シーケンス処理の時は、"async#n.sh" とファイル名が違う。これが原因。addDb()とは、引数を変える必要があったので、これで解決。
+1. multiProc.blade.php で、探索終了後に、onclick で ajax の addDb()を呼び出すと、結果が重複レコードになる。
+    1. データーベースへの保存を、multiProc.blade.php -> ajax: RereckController.php->addDBではなく、multiProc.click()で POSTで、RetRekController.php-> multiProc->this.myAddDb() とシーケンスな同期処理に変更。
+    1. in RetRekController.php -> multiProc では、max_loop が定義されているならば、探索後なので、addDb.py を呼び出す。
+this->myAddDb($uid,$loop)。
+    1. Bug 発見：addDb()では"async.sh"を見に行くが、シーケンス処理の時は "async#n.sh" とファイル名が違う。make_report/addDb.py に -s オプションで渡す必要があり。これで解決。
