@@ -4,10 +4,14 @@
 基本的な、各部品は ver 1.4 から移植、流用。
 
 ### login に関して
-1. 入口を login 画面に変更。route/web.php で、<br>
-Route::get('/',function(){return view('login');}
-1. resouce/view/login.blade.php を作成。
-1. 認証パラメータは、config/auth.php で定義
+1. 入口を login 画面に変更。
+   1. route/web.php にRoute::get('/',function(){return view('login');}
+   1. ugly だが、user管理用のデータベースの設定の自動化のため、旧来の welcom 画面を /home で残す。
+   1. resouce/view/login.blade.php を作成。
+1. login.blade.php で、
+   1. register は、そのまま、Auth Facade を利用：画面が例の奴
+   1. login では、route('menu')で、RetrekConntroller に作る。
+   1. 
 1. route/web.php に、ユーザー登録に必要なルートを作る。<br>
    1. Route::get('/register', [RegisterController::class, 'create']);
    1. Route::post('/register', [RegisterController::class, 'store']);
