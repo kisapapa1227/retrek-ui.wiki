@@ -1,4 +1,4 @@
-## 01/**/2025 version 1.4
+## 01/23/2025 version 1.4
 fromCSV: パラメータをファイルから読み込み一括処理<br>
 変更
 * resources/views/user.balde.php　# テンプレートのダウンロード
