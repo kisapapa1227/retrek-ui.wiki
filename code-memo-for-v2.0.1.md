@@ -16,6 +16,10 @@
    1. Route::get('/register', [RegisterController::class, 'create']);
    1. Route::post('/register', [RegisterController::class, 'store']);
 
+### laravel/breeze 
+1. retrek-ui/resources/js/Pages/Auth : Login.vue
+1. vue.js での記述:これを変えればアグリーが減るはず
+
 ### Auth などの情報
 1. localhost/login/register は、web.php の指定よりも、システムの login/register が優先する。
 1. もろもろが、login 前に呼ばれると、localhost/login へ飛ぶ感じでは？
