@@ -19,7 +19,8 @@
 ### laravel/breeze 
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
 1. vue.js で login 画面をの記述:これを変えればアグリーが減るはず
-1. do
+1. docker image の作成（初回起動？）時に /home/kisa/work/retrek-ui/public/build/assets に実態が作られる。
+
 
 ### Auth などの情報
 1. localhost/login/register は、web.php の指定よりも、システムの login/register が優先する。
