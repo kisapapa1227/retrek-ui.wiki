@@ -18,14 +18,12 @@
 
 ### laravel/breeze 
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
-1. vue.js での記述:これを変えればアグリーが減るはず
+1. vue.js で login 画面をの記述:これを変えればアグリーが減るはず
+1. do
 
 ### Auth などの情報
 1. localhost/login/register は、web.php の指定よりも、システムの login/register が優先する。
 1. もろもろが、login 前に呼ばれると、localhost/login へ飛ぶ感じでは？
 1. Controll.php で、AuthorizesResuests, ValidatesReguests; などを利用するように規定しいる。
-
-base/seeders/DatabaseSeeder.php が記述ファイル<br>
-ほぼ、user Illuminate\Database\Seeder を利用。
 
 @vite(['resources/css/app.css'])
