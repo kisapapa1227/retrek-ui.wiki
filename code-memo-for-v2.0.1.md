@@ -16,6 +16,12 @@
    1. ugly だが、user管理用のデータベースの設定の自動化のため、旧来の welcom 画面を /home で残す。
 1. register の動作確認。
 
+## dbManage の草案
+1. 複数レコードを選択しての削除
+1. 複数レコードを選択しての、まとめ pdf の作成
+1. データベースの保存
+1. データベースの切り替え
+
 ### laravel/breeze 
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
 1. vue.js で login 画面をの記述:これを変えればアグリーが減るはず
