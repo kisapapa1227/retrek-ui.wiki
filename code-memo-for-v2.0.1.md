@@ -5,7 +5,10 @@
 
 ### login に関して
 1. 入口を login 画面に変更。
-   1. route/web.php にRoute::get('/',function(){return view('login');}
+   1. web.php で、'/'　-> return view('entry') に紐づけで
+   1. entry.blade.php から自動の click で route('dummyEntry') in retRekContoller.php へ
+   1. dummyEntry で 認証 Auth::user() の後、view('menu') でメインメニュー飛ばす。login 前なら、認証(login)画面が呼ばれる。
+   1. menu.blade.php から
    1. ugly だが、user管理用のデータベースの設定の自動化のため、旧来の welcom 画面を /home で残す。
    1. resouce/view/login.blade.php を作成。
 1. login.blade.php で、
