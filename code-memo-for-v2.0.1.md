@@ -6,28 +6,20 @@
 ### login に関して
 1. 入口を login 画面に変更。
    1. web.php で、'/'　-> return view('entry') に紐づけで
-   1. entry.blade.php から自動の click で route('dummyEntry') in retRekContoller.php へ
-   1. dummyEntry で 認証 Auth::user() の後、view('menu') でメインメニュー飛ばす。login 前なら、認証(login)画面が呼ばれる。
+   1. entry.blade.php から click() で route(dummyEntry) in retRekContoller.php へ
+   1. dummyEntry で 認証 Auth::user() の後、view(menu) でメインメニュー飛ばす。<---- これで、http:localhost/ -> login画面 -> メインメニューになる。
    1. menu.blade.php から
+       1. route singleSearch(): 通常探索 route(exepy,cui=2) -> proc.blade.php -> メインメニューに戻る
+       1. route multiSearch(): ファイルからの検索 route(exepy,cui=3) -> this->multiProc() -> multiProc.blade.php -> メインメニューに戻る
+       1. route db
+       1. route dbManage（）-> レコードを選択して、削除、ダウンロードか？
    1. ugly だが、user管理用のデータベースの設定の自動化のため、旧来の welcom 画面を /home で残す。
-   1. resouce/view/login.blade.php を作成。
-1. login.blade.php で、
-   1. register は、そのまま、Auth Facade を利用：画面が例の奴
-   1. login では、route('menu')で、RetrekConntroller に作る。
-   1. 
-1. route/web.php に、ユーザー登録に必要なルートを作る。<br>
-   1. Route::get('/register', [RegisterController::class, 'create']);
-   1. Route::post('/register', [RegisterController::class, 'store']);
+1. register の動作確認。
 
 ### laravel/breeze 
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
 1. vue.js で login 画面をの記述:これを変えればアグリーが減るはず
 1. docker image の作成（初回起動？）時に /home/kisa/work/retrek-ui/public/build/assets に実態が作られる。
-
-
-### Auth などの情報
-1. localhost/login/register は、web.php の指定よりも、システムの login/register が優先する。
-1. もろもろが、login 前に呼ばれると、localhost/login へ飛ぶ感じでは？
 1. Controll.php で、AuthorizesResuests, ValidatesReguests; などを利用するように規定しいる。
 
 @vite(['resources/css/app.css'])
