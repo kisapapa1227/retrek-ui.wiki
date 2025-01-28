@@ -16,6 +16,10 @@
    1. ugly だが、user管理用のデータベースの設定の自動化のため、旧来の welcom 画面を /home で残す。
 1. register の動作確認。
 
+# readDb
+1. 複数レコードを処理に対応
+   1. drop:　pid.split(',') で分割して、for-loop 処理で対応 (ok)
+
 ## dbManage の草案
 1. 複数レコードを選択しての削除
 1. 複数レコードを選択しての、まとめ pdf の作成
