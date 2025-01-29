@@ -9,27 +9,32 @@
    1. entry.blade.php から click() で route(dummyEntry) in retRekContoller.php へ
    1. dummyEntry で 認証 Auth::user() の後、view(menu) でメインメニュー飛ばす。<---- これで、http:localhost/ -> login画面 -> メインメニューになる。
    1. menu.blade.php から
-       1. route singleSearch(): 通常探索 route(exepy,cui=2) -> proc.blade.php -> メインメニューに戻る
-       1. route multiSearch(): ファイルからの検索 route(exepy,cui=3) -> this->multiProc() -> multiProc.blade.php -> メインメニューに戻る
+       1. route singleSearch(): 通常探索 route(exepy,cui=2) -> proc.blade.php -> メインメニューに戻る　(ok)
+       1. route multiSearch(): ファイルからの検索 route(exepy,cui=3) -> this->multiProc() -> multiProc.blade.php -> メインメニューに戻る (ok)
        1. route db
        1. route dbManage（）-> レコードを選択して、削除、ダウンロードか？
    1. ugly だが、user管理用のデータベースの設定の自動化のため、旧来の welcom 画面を /home で残す。
 1. register の動作確認。
 
-# readDb
+## 検討課題
+1. pdf を別タブで開くことも可能だが、デフォルトで禁止されているのが普通だと思われる。
+1. login 画面の register に関して、vue.js の作法はわからんが、form action="register" click()で飛ばすと解決。(link :href="route(register)" でも動く)
+
+
+## readDb
 1. 複数レコードを処理に対応
    1. drop:　pid.split(',') で分割して、for-loop 処理で対応 (ok)
 
 ## dbManage の草案
 1. 複数レコードを選択しての削除　(ok)
 1. 複数レコードを選択しての、まとめ pdf の作成
-1. データベースの保存
-1. データベースの切り替え
+1. データベースの保存　<-- i.e) 復元とペアー？ -> 汎用の　database reader で見ても意味不明？
+1. データベースの切り替え　<-- 手順を検討
 
 ### laravel/breeze 
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
 1. vue.js で login 画面をの記述:これを変えればアグリーが減るはず
 1. docker image の作成（初回起動？）時に /home/kisa/work/retrek-ui/public/build/assets に実態が作られる。
 1. Controll.php で、AuthorizesResuests, ValidatesReguests; などを利用するように規定しいる。
-
+1. in login.vue で this.$inertia.visit(route('menu'));でとび先を指定
 @vite(['resources/css/app.css'])
