@@ -24,6 +24,9 @@
 1. Dashboar/logout などの、profile.vue からの飛び先を消したい。</br>
 resources/js/Pages/Profile/Edit.vue <Head title= を <h1 title= に変更　<- はずれ</br>
 <template #header> を <template>　に変更
+1. resources/js/Layouts/AuthenticatedLayout.vue <-- これがそれだと思われる！
+    1. <template></template>ないの、dashboard のLOG と LINK を消すと解決
+    1. <Dropdown></Dropdown>の中身を comnment out <!-- -->　で解決だが、戻れない！　　
 
 
 ## readDb
