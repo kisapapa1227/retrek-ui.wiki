@@ -25,11 +25,11 @@
 resources/js/Pages/Profile/Edit.vue ''' <Head title= を <h1 title= に変更　<- はずれ</br>
 <template #header> を <template>'''　に変更
 1. resources/js/Layouts/AuthenticatedLayout.vue <-- これがそれだと思われる！
-    1. <template></template>ないの、dashboard のLOG と LINK を消すと解決
-    1. <Dropdown></Dropdown>の中身を comnment out <!-- -->　で解決だが、戻れない！　　
+    1. '''<template></template>'''ないの、dashboard のLOG と LINK を消すと解決
+    1. '''<Dropdown></Dropdown>'''の中身を comnment out <!-- -->　で解決だが、戻れない！　　
 thenticatedLayout.vue <-- これがそれだと思われる！
-    1. <template></template>ないの、dashboard のLOG と LINK を消すと解決
-    1. <Dropdown></Dropdown>の中身を comnment out <!-- -->　で解決だが、戻れない！　　
+    1. '''<template></template>'''ないの、dashboard のLOG と LINK を消すと解決
+    1. '''<Dropdown></Dropdown>'''の中身を comnment out '''<!-- -->'''　で解決だが、戻れない！　　
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
     1．@/Layouts/GuestLayout.vue
 1. "Remember me" <-- 機能していないので削除
