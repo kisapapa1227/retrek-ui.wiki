@@ -33,8 +33,10 @@ thenticatedLayout.vue <-- これがそれだと思われる！
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
     1．@/Layouts/GuestLayout.vue
 1. "Remember me" <-- 機能していないので削除
-1. profile から戻れない件：<-- ProfileController.php と言うものがあるらしい
-
+1. profile から戻れない件:閉じない pop-up を呼ぶ根拠
+   1. ProfileController.php
+   2. resources/js/Pages/Profile/Edit.vue
+   1. return Redirect::to('/'); (in Controller)で、戻れるが、popup window が、また増える！
 
 ## readDb
 1. 複数レコードを処理に対応
@@ -50,6 +52,6 @@ thenticatedLayout.vue <-- これがそれだと思われる！
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
 1. vue.js で login 画面をの記述:これを変えればアグリーが減るはず
 1. docker image の作成（初回起動？）時に /home/kisa/work/retrek-ui/public/build/assets に実態が作られる。
-1. Controll.php で、AuthorizesResuests, ValidatesReguests; などを利用するように規定しいる。
+1. Controll.php で、AuthorizesResuests, ValidatesReguests; などを利用するように規定している。
 1. in login.vue で this.$inertia.visit(route('menu'));でとび先を指定
 @vite(['resources/css/app.css'])
