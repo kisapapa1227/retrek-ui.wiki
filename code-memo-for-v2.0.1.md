@@ -22,7 +22,7 @@
 1. register 後の飛び先が、user になる。</br>
  route/api.php の　'/user'　を '/menu' に変更　<-- api でのルートを決めてるらしい。多分あたり。
 1. Dashboar/logout などの、profile.vue からの飛び先を消したい。</br>
-resources/js/Pages/Profile/Edit.vue ''' <Head title= を <h1 title= に変更　<- はずれ'''</br>
+resources/js/Pages/Profile/Edit.vue ''' <Head title= を <h1 title= に変更　<- はずれ</br>
 '''<template #header> を <template>'''　に変更
 1. resources/js/Layouts/AuthenticatedLayout.vue <-- これがそれだと思われる！
     1. \<template>\</template>ないの、dashboard のLOG と LINK を消すと解決
