@@ -41,8 +41,6 @@ thenticatedLayout.vue <-- これがそれだと思われる！
    1. #        return redirect()->intended(route('user'));
         return redirect()->intended(route('/'));
 
-
-
 ## readDb
 1. 複数レコードを処理に対応
    1. drop:　pid.split(',') で分割して、for-loop 処理で対応 (ok)
