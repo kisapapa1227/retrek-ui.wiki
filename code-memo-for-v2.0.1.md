@@ -66,4 +66,6 @@ thenticatedLayout.vue <-- これがそれだと思われる！
    1. login 画面から、popup window で開くことが問題！
    1. const submit= ()=>.... form.post(route('login'),{,,, これか？
    1. route/auth.php に　Route::post('login',[AuthenticatedSessionController::class, 'store']); 次がこれ
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);  
+   1. app/Http/Controllers/Auth　にapp/Http/Controllers/ にある public function store(LoginRequest $request): RedirectResponse：次がこれでは
+   1. vendor/symfony/http-foundation : これかもしれない
+
