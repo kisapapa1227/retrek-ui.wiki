@@ -58,3 +58,9 @@ thenticatedLayout.vue <-- これがそれだと思われる！
 1. Controll.php で、AuthorizesResuests, ValidatesReguests; などを利用するように規定している。
 1. in login.vue で this.$inertia.visit(route('menu'));でとび先を指定
 @vite(['resources/css/app.css'])
+
+### 限りなくバグに近い症状
+1. login してない状態から、login 画面を介して、popup window にmenu を開く。
+1. login している状態だと、native window に menu が開く。
+1. login 画面を開くと、その子画面に　menu が開く。logout と login を繰り返すと、popup window が多層になる。
+   1. login 画面から、popup window で開くことが問題！
