@@ -39,7 +39,7 @@ thenticatedLayout.vue <-- これがそれだと思われる！
    1.Route::get('/user', [RetrekController::class, 'myLogout'])->name('myLogout'); 
 1. app/Http/Controllers/Auth/AuthenticatedSessionController.php ここに /user が残っている。
    1. #        return redirect()->intended(route('user'));
-        return redirect()->intended(route('/'));
+   1. return redirect()->intended(route('/'));
 
 ## readDb
 1. 複数レコードを処理に対応
