@@ -67,6 +67,6 @@ AuthenticatedLayout.vue <-- これがそれだと思われる！
    1. const submit= ()=>.... form.post(route('login'),{,,, これか？
    1. route/auth.php に　Route::post('login',[AuthenticatedSessionController::class, 'store']); 次がこれ
    1. app/Http/Controllers/Auth　にapp/Http/Controllers/ にある public function store(LoginRequest $request): RedirectResponse：次がこれでは
-   1. redirect は、別のページ遷移する、このコマンドreturn redirect(route('user'));が原因では？同一ベージであれば、return view('\');
+   1. redirect は、別のページ遷移する、このコマンドreturn redirect(route('user'));が原因では？同一ベージであれば、return view('\');元に戻るのは return back();データーを持ち帰らせるのは、back()->withInput。
    1. vendor/symfony/http-foundation : これかもしれない
 
