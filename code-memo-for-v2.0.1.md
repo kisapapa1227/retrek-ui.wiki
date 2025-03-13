@@ -18,16 +18,16 @@
 
 ## 検討課題
 1. pdf を別タブで開くことも可能だが、デフォルトで禁止されているのが普通だと思われる。<- 従来通り、下部に領域を確保
-1. login 画面の register に関して、vue.js の作法はわからんが、form action="register" click()で飛ばすと解決。(link :href="route(register)" でも動く)
+1. login 画面の register に関して、vue.js の作法はわからんが、レガシーコード的に、form action="register" click()で飛ばすと解決。(link :href="route(register)" でも動く)
 1. register 後の飛び先が、user になる。</br>
  route/api.php の　'/user'　を '/menu' に変更　<-- api でのルートを決めてるらしい。多分あたり。
-1. Dashboar/logout などの、profile.vue からの飛び先を消したい。</br>
+1. Dashboard/logout などの、profile.vue からの飛び先を消したい。</br>
 resources/js/Pages/Profile/Edit.vue <Head title= を <h1 title= に変更　<- はずれ
 \<template #header> を \<template>に変更
 1. resources/js/Layouts/AuthenticatedLayout.vue <-- これがそれだと思われる！
     1. \<template>\</template>内の、dashboard のLOG と LINK を消すと解決
     1. \<Dropdown>\</Dropdown>の中身を comnment out <!-- -->　で解決だが、戻れない！　　
-thenticatedLayout.vue <-- これがそれだと思われる！
+AuthenticatedLayout.vue <-- これがそれだと思われる！
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
     1．@/Layouts/GuestLayout.vue
 1. "Remember me" <-- 機能していないので削除
@@ -53,7 +53,7 @@ thenticatedLayout.vue <-- これがそれだと思われる！
 
 ### laravel/breeze 
 1. retrek-ui/resources/js/Pages/Auth : Login.vue
-1. vue.js で login 画面をの記述:これを変えればアグリーが減るはず
+1. vue.js で login 画面の記述:これを変えればアグリーが減るはず
 1. docker image の作成（初回起動？）時に /home/kisa/work/retrek-ui/public/build/assets に実態が作られる。
 1. Controll.php で、AuthorizesResuests, ValidatesReguests; などを利用するように規定している。
 1. in login.vue で this.$inertia.visit(route('menu'));でとび先を指定
@@ -67,5 +67,6 @@ thenticatedLayout.vue <-- これがそれだと思われる！
    1. const submit= ()=>.... form.post(route('login'),{,,, これか？
    1. route/auth.php に　Route::post('login',[AuthenticatedSessionController::class, 'store']); 次がこれ
    1. app/Http/Controllers/Auth　にapp/Http/Controllers/ にある public function store(LoginRequest $request): RedirectResponse：次がこれでは
+   1. redirect は、別のページ遷移する、このコマンドreturn redirect(route('user'));が原因では？同一ベージであれば、return view('\');
    1. vendor/symfony/http-foundation : これかもしれない
 
