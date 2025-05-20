@@ -16,6 +16,8 @@
    1. ugly だが、user管理用のデータベースの設定の自動化のため、旧来の welcom 画面を /home で残す。
 1. register の動作確認。
 
+## style file
+1. public/css/style.css
 ## 検討課題
 1. pdf を別タブで開くことも可能だが、デフォルトで禁止されているのが普通だと思われる。<- 従来通り、下部に領域を確保
 1. login 画面の register に関して、vue.js の作法はわからんが、レガシーコード的に、form action="register" click()で飛ばすと解決。(link :href="route(register)" でも動く)
